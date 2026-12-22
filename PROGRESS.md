@@ -1,13 +1,15 @@
 # PROGRESS — VNArmy_shield
 
 ## Wave 1 — Nền tảng Hợp đồng Dữ liệu & Kiểm kê 16 PDF (`PASS`)
+- **Commit:** `978a92c`
+- **Kết quả:** 5 JSON Schema Draft 2020-12, `models.py`, `.gitignore`, `CONSTRAINTS.md`, 16/16 PDF công khai tổ chức vào `corpus/raw/` & `corpus/excluded/` kèm `SHA-256`, `registry/documents.yaml` (14 `accepted` + 1 `deferred`) & `registry/curation-decisions.yaml` (16/16 biên bản).
+
+## Wave 2 — Kho Tri thức 3 Tầng & Bộ Quy tắc SSOT (`PASS`)
 - **Trạng thái:** Hoàn tất & đã qua Verification Gate (`reviewer` Neon Medium: `PASS`, 0 blocker).
 - **Đã hoàn thành:**
-  - Thiết lập `pyproject.toml`, `.gitignore`, `CONSTRAINTS.md`, `src/vnarmy_shield/__init__.py`, `src/vnarmy_shield/models.py`.
-  - Tạo 5 JSON Schema Draft 2020-12 tại `registry/schemas/`.
-  - Tổ chức bảo toàn 16 tệp PDF công khai gốc vào `corpus/raw/` (15 tệp) và `corpus/excluded/` (`TT34.2026BQP.pdf`), đối chiếu 16/16 mã `SHA-256`.
-  - Lập `registry/documents.yaml` (14 `accepted`, 1 `deferred`) và `registry/curation-decisions.yaml` (16/16 biên bản 4 cổng).
-- **Lệnh kiểm chứng gần nhất:** `Draft202012Validator` (0 errors cho cả 2 YAML) + `16/16 SHA-256 verified` + `git ls-files "*.pdf"` = rỗng.
+  - `knowledge/layers/01-technical-infrastructure.md`, `02-data-governance.md`, `03-security-regulations.md` (32 mục `KB-L1/L2/L3`, phủ đủ 14/14 văn bản `accepted`, 100% ví dụ giả lập).
+  - `rules/core-shield.yaml` (Mức 1), `rules/audit-checks.yaml` (18 quy tắc Mức 2, 45 regex an toàn), `rules/scoring-policy.yaml` (35/35/30, ngưỡng 8.5/6.0, Red Flag ≤ 3.0, 13 redaction patterns).
+- **Lệnh kiểm chứng gần nhất:** `Draft202012Validator` (0 errors cho cả 3 tệp `rules/*.yaml`) + 45 regex & 13 redaction regex biên dịch sạch (< 50ms, 0 ReDoS) + 14/14 `doc_id` khớp chéo.
 
 ## Việc kế tiếp
-- **Wave 2:** Biên soạn 3 tệp trích yếu tầng `knowledge/layers/01..03-*.md` và 3 tệp quy tắc lõi `rules/*.yaml`.
+- **Wave 3:** Cài đặt động cơ lõi `src/vnarmy_shield/` (`registry.py`, `redaction.py`, `scanner.py`, `scorer.py`, `reporter.py`, `compiler.py`, `templates/*`, `cli.py`, `__main__.py`).

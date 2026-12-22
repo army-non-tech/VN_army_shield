@@ -1,0 +1,513 @@
+schema_version: "1.0"
+
+checks:
+  # =========================================================================
+  # TẦNG 1: HẠ TẦNG KỸ THUẬT (technical_infrastructure)
+  # =========================================================================
+  - id: MDS-L1-001
+    layer: technical_infrastructure
+    severity: red_flag
+    title: "Vô hiệu hóa xác thực TLS/SSL hoặc kiểm tra chứng chỉ"
+    description: "Phát hiện cấu hình tắt kiểm tra chứng chỉ TLS/SSL (verify=False, rejectUnauthorized=false, InsecureSkipVerify) làm vô hiệu hóa cơ chế bảo vệ kênh truyền bắt buộc."
+    patterns:
+      - "(?i)verify\\s*=\\s*False"
+      - "(?i)rejectUnauthorized\\s*:\\s*false"
+      - "(?i)InsecureSkipVerify\\s*:\\s*true"
+      - "(?i)NODE_TLS_REJECT_UNAUTHORIZED\\s*=\\s*['\"]?0['\"]?"
+    file_globs:
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.go"
+      - "**/*.env"
+      - "**/*.env.*"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+    legal_citations:
+      - doc_id: vn-luat-116-2025
+        article: "Quy định bảo vệ an ninh mạng đối với hệ thống thông tin"
+        clause: null
+        note: "Nghiêm cấm làm suy yếu hoặc vô hiệu hóa biện pháp bảo vệ an ninh mạng cho hệ thống thông tin."
+      - doc_id: vn-nd-331-2026
+        article: "Yêu cầu kỹ thuật bảo vệ an ninh mạng hệ thống thông tin"
+        clause: null
+        note: "Đối chiếu nguyên văn bản PDF ký số khi thực hiện kiểm toán chính thức."
+    remediation: "Bật lại kiểm tra chứng chỉ TLS/SSL mặc định (verify=True / rejectUnauthorized: true) và sử dụng chứng chỉ CA nội bộ tin cậy thay vì tắt xác thực."
+    allow_public_law_exception: false
+
+  - id: MDS-L1-002
+    layer: technical_infrastructure
+    severity: red_flag
+    title: "Hardcode khóa bí mật, token hoặc mật khẩu nhạy cảm trong mã nguồn"
+    description: "Phát hiện chuỗi giống khóa API, token đám mây hoặc khóa riêng tư (private key) được nhúng cứng trực tiếp trong tệp cấu hình hoặc mã nguồn."
+    patterns:
+      - "-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
+      - "\\bsk-[A-Za-z0-9_-]{20,}\\b"
+      - "\\bAKIA[0-9A-Z]{16}\\b"
+      - "\\bAIza[0-9A-Za-z_-]{35}\\b"
+      - "(?i)(?:api_key|secret_key|access_token|auth_token|password)\\s*[:=]\\s*['\"][A-Za-z0-9_./+=@!#$%^&*-]{12,}['\"]"
+    file_globs:
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+      - "**/*.toml"
+      - "**/*.ini"
+      - "**/*.env"
+      - "**/*.env.*"
+    legal_citations:
+      - doc_id: vn-luat-116-2025
+        article: "Trách nhiệm bảo vệ an ninh mạng và quản lý truy cập hệ thống"
+        clause: null
+        note: "Lộ khóa bí mật tạo nguy cơ truy cập trái phép hệ thống thông tin."
+      - doc_id: vn-nd-331-2026
+        article: "Quản lý khóa xác thực và thông tin bảo mật hệ thống"
+        clause: null
+        note: "Đối chiếu yêu cầu chi tiết trong Nghị định 331/2026/NĐ-CP."
+    remediation: "Thu hồi/xoay vòng khóa đã lộ ngay lập tức; chuyển sang biến môi trường cục bộ (.env nằm trong .gitignore) hoặc kho quản lý bí mật ngoại tuyến."
+    allow_public_law_exception: false
+
+  - id: MDS-L1-003
+    layer: technical_infrastructure
+    severity: red_flag
+    title: "Truyền dữ liệu nội bộ/nhạy cảm ra endpoint AI hoặc cloud bên ngoài trái phép"
+    description: "Phát hiện lời gọi tới API AI/đám mây công cộng đi kèm ngữ cảnh tải tệp nội bộ, dữ liệu quân sự hoặc dữ liệu chưa ẩn danh."
+    patterns:
+      - "(?i)https?://api\\.openai\\.com/"
+      - "(?i)https?://api\\.anthropic\\.com/"
+      - "(?i)https?://generativelanguage\\.googleapis\\.com/"
+      - "(?i)curl\\s+[^\\n]{0,120}-d\\s+@(?:[^\\s]*)(?:secret|mat|noi_bo|quanso|dutoan|cccd)"
+    file_globs:
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.sh"
+      - "**/*.ps1"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+    legal_citations:
+      - doc_id: vn-tt-81-2025-bqp
+        article: "Quản lý, cung cấp, sử dụng ứng dụng, dịch vụ và thông tin trên mạng Internet trong BQP"
+        clause: null
+        note: "Không được đưa thông tin nội bộ, thông tin nhạy cảm lên dịch vụ Internet không được phép."
+      - doc_id: vn-nd-343-2026
+        article: "Hướng dẫn Luật An ninh mạng và phân công bảo vệ an ninh mạng"
+        clause: null
+        note: "Tuân thủ cơ chế giám sát, kiểm soát kết nối mạng và dịch vụ bên ngoài."
+    remediation: "Loại bỏ lời gọi truyền dữ liệu nhạy cảm ra dịch vụ trực tuyến bên ngoài; chuyển sang mô hình xử lý cục bộ (Offline-First) hoặc chỉ sử dụng dữ liệu giả lập đã ẩn danh."
+    allow_public_law_exception: false
+
+  - id: MDS-L1-004
+    layer: technical_infrastructure
+    severity: high
+    title: "Sử dụng giao thức truyền dẫn không mã hóa (HTTP/FTP/Telnet)"
+    description: "Phát hiện URL HTTP công khai hoặc giao thức FTP/Telnet truyền dữ liệu dạng rõ (cleartext) có nguy cơ nghe lén và giả mạo."
+    patterns:
+      - "(?i)\\bhttp://(?!localhost\\b|127\\.0\\.0\\.1\\b|\\[::1\\])[A-Za-z0-9.-]+(?::\\d+)?/"
+      - "(?i)\\bftp://[A-Za-z0-9.-]+"
+      - "(?i)\\btelnet\\s+[A-Za-z0-9.-]+"
+    file_globs:
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.sh"
+      - "**/*.ps1"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+    legal_citations:
+      - doc_id: vn-nd-331-2026
+        article: "Bảo vệ an toàn truyền dẫn dữ liệu trong hệ thống thông tin"
+        clause: null
+        note: "Yêu cầu mã hóa kênh truyền đối với các hệ thống thông tin quan trọng."
+      - doc_id: vn-luat-116-2025
+        article: "Biện pháp kỹ thuật bảo vệ an ninh mạng"
+        clause: null
+        note: "Áp dụng mã hóa và giao thức an toàn trong trao đổi dữ liệu."
+    remediation: "Chuyển sang giao thức mã hóa (HTTPS, SFTP, SSH) và vô hiệu hóa hoàn toàn FTP/Telnet trên môi trường vận hành."
+    allow_public_law_exception: false
+
+  - id: MDS-L1-005
+    layer: technical_infrastructure
+    severity: medium
+    title: "Cấu hình bind mở rộng 0.0.0.0 hoặc CORS cho phép tất cả nguồn (*)"
+    description: "Dịch vụ cục bộ lắng nghe trên mọi giao diện mạng (0.0.0.0) hoặc mở CORS wildcard (*) có thể phơi bày dịch vụ ra mạng LAN/Internet ngoài ý muốn."
+    patterns:
+      - "(?i)host\\s*[:=]\\s*['\"]0\\.0\\.0\\.0['\"]"
+      - "(?i)Access-Control-Allow-Origin['\"]?\\s*[:=]\\s*['\"]\\*['\"]"
+      - "(?i)allow_origins\\s*=\\s*\\[\\s*['\"]\\*['\"]\\s*\\]"
+    file_globs:
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+      - "**/*.toml"
+    legal_citations:
+      - doc_id: vn-nd-343-2026
+        article: "Phân vùng mạng và kiểm soát truy cập hệ thống thông tin"
+        clause: null
+        note: "Giới hạn bề mặt tấn công theo nguyên tắc đặc quyền và phạm vi mạng tối thiểu."
+      - doc_id: vn-nd-331-2026
+        article: "Cấu hình an toàn thiết bị và dịch vụ mạng"
+        clause: null
+        note: "Cấu hình dịch vụ chỉ mở cho giao diện và nguồn cần thiết."
+    remediation: "Giới hạn bind về `127.0.0.1` cho công cụ cục bộ và khai báo tường minh danh sách origin được phép trong cấu hình CORS."
+    allow_public_law_exception: false
+
+  - id: MDS-L1-006
+    layer: technical_infrastructure
+    severity: low
+    title: "Phụ thuộc CDN hoặc tài nguyên ngoài trực tuyến (kém Offline-First)"
+    description: "Phát hiện liên kết tải thư viện/phông chữ từ CDN Internet bên ngoài khiến ứng dụng không hoạt động ổn định trong môi trường mạng cách ly."
+    patterns:
+      - "(?i)https?://(?:cdn\\.jsdelivr\\.net|unpkg\\.com|cdnjs\\.cloudflare\\.com|fonts\\.googleapis\\.com)/"
+    file_globs:
+      - "**/*.html"
+      - "**/*.htm"
+      - "**/*.css"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.md"
+    legal_citations:
+      - doc_id: vn-tt-81-2025-bqp
+        article: "Quản lý tài nguyên và dịch vụ mạng trong Bộ Quốc phòng"
+        clause: null
+        note: "Giảm phụ thuộc tài nguyên trực tuyến ngoài kiểm soát khi triển khai cục bộ."
+    remediation: "Đóng gói thư viện, CSS, JS và phông chữ cục bộ trong kho dự án để đảm bảo hoạt động 100% ngoại tuyến."
+    allow_public_law_exception: false
+
+  # =========================================================================
+  # TẦNG 2: QUẢN TRỊ DỮ LIỆU (data_governance)
+  # =========================================================================
+  - id: MDS-L2-001
+    layer: data_governance
+    severity: red_flag
+    title: "Phát hiện số CCCD/CMND hoặc dữ liệu định danh cá nhân (PII) chưa ẩn danh"
+    description: "Phát hiện chuỗi 12 chữ số định danh gắn nhãn CCCD/CMND hoặc danh sách thông tin cá nhân thực tế chưa được ẩn danh/giả lập."
+    patterns:
+      - "(?i)(?:cccd|cmnd|căn\\s*cước)\\s*[:=#-]?\\s*\\d{9,12}\\b"
+      - "(?i)(?:họ\\s*và\\s*tên|ngày\\s*sinh|số\\s*điện\\s*thoại)\\s*[:=]\\s*[^\\n]{3,60}"
+    file_globs:
+      - "**/*.csv"
+      - "**/*.json"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.txt"
+      - "**/*.md"
+      - "**/*.sql"
+      - "**/*.py"
+      - "**/*.js"
+    legal_citations:
+      - doc_id: vn-luat-91-2025
+        article: "Bảo vệ dữ liệu cá nhân trong thu thập, lưu trữ và xử lý"
+        clause: null
+        note: "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 cấm làm lộ dữ liệu cá nhân chưa được bảo vệ."
+      - doc_id: vn-tt-230-2026-bqp
+        article: "Quy định đặc thù bảo vệ dữ liệu cá nhân trong Bộ Quốc phòng"
+        clause: null
+        note: "Thông tư 230/2026/TT-BQP yêu cầu kiểm soát nghiêm ngặt dữ liệu cá nhân quân nhân và người lao động."
+    remediation: "Thay thế toàn bộ bằng dữ liệu giả lập rõ ràng (ví dụ CCCD mẫu `000000000000`, tên giả `Nguyễn Văn Mẫu`) và che thông tin cá nhân trước khi đưa vào repo."
+    allow_public_law_exception: false
+
+  - id: MDS-L2-002
+    layer: data_governance
+    severity: red_flag
+    title: "Dữ liệu quân số, tọa độ hoặc sơ đồ IP nội bộ thực tế"
+    description: "Phát hiện dấu hiệu ghi nhận quân số cụ thể, tọa độ vị trí thực tế hoặc sơ đồ địa chỉ IP nội bộ trong tệp dự án chưa có nhãn giả lập."
+    patterns:
+      - "(?i)(?:quân\\s*số|biên\\s*chế)\\s*[:=]\\s*\\d{1,6}\\b"
+      - "(?i)(?:tọa\\s*độ|coordinates?|lat(?:itude)?\\s*[:=]\\s*\\d{1,2}\\.\\d{4,})"
+      - "(?i)(?:sơ\\s*đồ\\s*mạng\\s*nội\\s*bộ|bảng\\s*phân\\s*hoạch\\s*ip\\s*nội\\s*bộ)"
+    file_globs:
+      - "**/*.md"
+      - "**/*.txt"
+      - "**/*.csv"
+      - "**/*.json"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.xml"
+      - "**/*.sql"
+    legal_citations:
+      - doc_id: vn-tt-185-2026-bqp
+        article: "Kiểm soát an toàn khi sử dụng dữ liệu thuộc lĩnh vực quốc phòng"
+        clause: null
+        note: "Thông tư 185/2026/TT-BQP yêu cầu kiểm soát chặt chẽ phạm vi và phân loại dữ liệu quốc phòng."
+      - doc_id: vn-luat-60-2024
+        article: "Phân loại và bảo vệ dữ liệu quan trọng, dữ liệu cốt lõi"
+        clause: null
+        note: "Luật Dữ liệu 60/2024/QH15 (đã sửa đổi bởi Luật 116/2025/QH15)."
+    remediation: "Gỡ bỏ ngay số liệu thật; chỉ sử dụng giá trị minh họa/giả lập (như `RFC 5737`: `192.0.2.x`, `198.51.100.x`, `203.0.113.x`) và gắn nhãn `[DỮ LIỆU GIẢ LẬP]` rõ ràng."
+    allow_public_law_exception: false
+
+  - id: MDS-L2-003
+    layer: data_governance
+    severity: high
+    title: "Cơ sở dữ liệu hoặc bản sao lưu chứa dữ liệu thực tế nằm trong kho mã nguồn"
+    description: "Phát hiện tệp dump SQL, sao lưu JSON/CSV hoặc cơ sở dữ liệu nhúng (SQLite) nằm trực tiếp trong repo mà chưa loại trừ qua .gitignore."
+    patterns:
+      - "(?i)INSERT\\s+INTO\\s+(?:users?|nhan_su|quan_nhan|can_bo|luong|du_toan)\\b"
+      - "(?i)CREATE\\s+TABLE\\s+(?:users?|nhan_su|quan_nhan|can_bo|luong|du_toan)\\b"
+    file_globs:
+      - "**/*.sql"
+      - "**/*.dump"
+      - "**/*.bak"
+    legal_citations:
+      - doc_id: vn-nd-356-2025
+        article: "Lưu trữ, sao lưu và kiểm soát vòng đời dữ liệu cá nhân"
+        clause: null
+        note: "Nghị định 356/2025/NĐ-CP quy định chi tiết biện pháp bảo vệ khi lưu trữ và chia sẻ dữ liệu."
+      - doc_id: vn-luat-91-2025
+        article: "Quản trị rủi ro và ngăn ngừa rò rỉ dữ liệu cá nhân"
+        clause: null
+        note: "Hạn chế sao chép tràn lan dữ liệu cá nhân sang kho mã nguồn phát triển."
+    remediation: "Loại bỏ tệp dump thật khỏi kho mã nguồn (cả trong lịch sử Git nếu đã commit), bổ sung phần mở rộng `.db`, `.sqlite`, `.sql`, `.bak` vào `.gitignore` và chỉ giữ schema mẫu không chứa dữ liệu thật."
+    allow_public_law_exception: false
+
+  - id: MDS-L2-004
+    layer: data_governance
+    severity: high
+    title: "Chuyển hoặc đồng bộ dữ liệu cá nhân ra ngoài lãnh thổ / cloud không kiểm soát"
+    description: "Phát hiện cấu hình đẩy dữ liệu sang vùng đám mây nước ngoài hoặc dịch vụ lưu trữ công cộng mà không có đánh giá tác động và cơ chế mã hóa/ẩn danh."
+    patterns:
+      - "(?i)(?:s3://|gs://|azure\\.blob\\.core\\.windows\\.net)"
+      - "(?i)(?:dropbox\\.com|drive\\.google\\.com|onedrive\\.live\\.com)"
+    file_globs:
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+      - "**/*.env"
+      - "**/*.env.*"
+    legal_citations:
+      - doc_id: vn-luat-91-2025
+        article: "Chuyển dữ liệu cá nhân xuyên biên giới và bảo vệ dữ liệu"
+        clause: null
+        note: "Tuân thủ quy định đánh giá tác động và điều kiện chuyển dữ liệu cá nhân."
+      - doc_id: vn-nd-356-2025
+        article: "Quy định chi tiết về hồ sơ và điều kiện chuyển dữ liệu cá nhân"
+        clause: null
+        note: "Đối chiếu yêu cầu chi tiết trong Nghị định 356/2025/NĐ-CP."
+    remediation: "Ưu tiên lưu trữ cục bộ (Offline-First) trong phạm vi hạ tầng được phép. Nếu bắt buộc đồng bộ, phải ẩn danh hóa trước và hoàn tất hồ sơ đánh giá tác động theo quy định."
+    allow_public_law_exception: false
+
+  - id: MDS-L2-005
+    layer: data_governance
+    severity: medium
+    title: "Ghi log trực tiếp dữ liệu nhạy cảm hoặc thông tin xác thực"
+    description: "Phát hiện câu lệnh ghi nhật ký (log/print) in trực tiếp mật khẩu, token, CCCD hoặc toàn bộ payload yêu cầu."
+    patterns:
+      - "(?i)(?:logger\\.|logging\\.|console\\.log|print)\\([^\\n]{0,80}(?:password|secret|token|cccd|cmnd|authorization)"
+    file_globs:
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.go"
+    legal_citations:
+      - doc_id: vn-nd-356-2025
+        article: "Nhật ký truy vết và phòng chống lộ lọt dữ liệu thứ cấp"
+        clause: null
+        note: "Ngăn ngừa rò rỉ dữ liệu nhạy cảm thông qua tệp nhật ký vận hành."
+      - doc_id: vn-tt-230-2026-bqp
+        article: "Biện pháp kỹ thuật bảo vệ dữ liệu cá nhân trong BQP"
+        clause: null
+        note: "Che/lược bỏ giá trị nhạy cảm trước khi xuất log hoặc báo cáo."
+    remediation: "Áp dụng hàm che/ẩn danh (redaction) trước khi ghi log; tuyệt đối không in token, mật khẩu hoặc PII dạng rõ ra stdout/tệp log."
+    allow_public_law_exception: false
+
+  - id: MDS-L2-006
+    layer: data_governance
+    severity: low
+    title: "Dữ liệu thử nghiệm thiếu nhãn phân loại hoặc chưa ghi rõ nguồn giả lập"
+    description: "Phát hiện tệp mẫu/fixture đặt tên nhạy cảm (real, prod, live, production) dễ gây nhầm lẫn giữa dữ liệu thật và dữ liệu giả lập."
+    patterns:
+      - "(?i)(?:real_data|prod_data|live_users|production_dump|du_lieu_that)"
+    file_globs:
+      - "**/*.json"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.csv"
+      - "**/*.md"
+      - "**/*.txt"
+    legal_citations:
+      - doc_id: vn-tt-185-2026-bqp
+        article: "Nguyên tắc thử nghiệm có kiểm soát dữ liệu lĩnh vực quốc phòng"
+        clause: null
+        note: "Phân tách rõ dữ liệu thử nghiệm giả lập với dữ liệu vận hành thực tế."
+    remediation: "Đổi tên và gắn chú thích đầu tệp rõ ràng là `[DỮ LIỆU GIẢ LẬP / SYNTHETIC TEST DATA]`, đồng thời kiểm tra không lẫn bất kỳ giá trị thật nào."
+    allow_public_law_exception: false
+
+  # =========================================================================
+  # TẦNG 3: QUY ĐỊNH AN NINH (security_regulations)
+  # =========================================================================
+  - id: MDS-L3-001
+    layer: security_regulations
+    severity: red_flag
+    title: "Phát hiện dấu độ mật (TUYỆT MẬT, TỐI MẬT, MẬT)"
+    description: "Phát hiện thuật ngữ phân loại độ mật bí mật nhà nước trong tài liệu, trích yếu hoặc mã nguồn. Bắt buộc chặn nếu không có ngoại lệ văn bản công khai đã duyệt."
+    patterns:
+      - "\\bTUYỆT\\s+MẬT\\b"
+      - "\\bTỐI\\s+MẬT\\b"
+      - "(?i)\\b(?:độ\\s*mật|dấu\\s*mật|tài\\s*liệu\\s*mật)\\s*[:=-]?\\s*(?:tuyệt\\s*mật|tối\\s*mật|mật)\\b"
+      - "(?<![A-Za-zÀ-ỹ])MẬT(?![A-Za-zÀ-ỹ])"
+    file_globs:
+      - "**/*.md"
+      - "**/*.txt"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+      - "**/*.csv"
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+    legal_citations:
+      - doc_id: vn-luat-117-2025
+        article: "Phân loại bí mật nhà nước và các hành vi bị nghiêm cấm"
+        clause: null
+        note: "Luật Bảo vệ bí mật nhà nước 117/2025/QH15 (đã có ngoại lệ từ khóa công khai cho bản luật gốc)."
+      - doc_id: vn-nd-63-2026
+        article: "Quy định chi tiết thi hành Luật Bảo vệ bí mật nhà nước"
+        clause: null
+        note: "Nghị định 63/2026/NĐ-CP quy định về quản lý tài liệu mang dấu độ mật."
+    remediation: "Dừng ngay việc lưu trữ hoặc chia sẻ tệp. Nếu là tài liệu mật thật, gỡ bỏ khỏi máy kết nối Internet và xử lý theo quy định bảo vệ BMNN. Nếu là văn bản luật công khai, xác nhận ngoại lệ có ghi vết lý do và nguồn công khai."
+    allow_public_law_exception: true
+
+  - id: MDS-L3-002
+    layer: security_regulations
+    severity: red_flag
+    title: "Phát hiện nhãn LƯU HÀNH NỘI BỘ hoặc KHÔNG PHỔ BIẾN RỘNG RÃI"
+    description: "Phát hiện chỉ dẫn hạn chế phổ biến cho thấy tài liệu không thuộc diện công khai để đưa vào kho lưu trữ mở hoặc xử lý trên AI trực tuyến."
+    patterns:
+      - "(?i)\\blưu\\s+hành\\s+nội\\s+bộ\\b"
+      - "(?i)\\bchỉ\\s+lưu\\s+hành\\s+trong\\s+nội\\s+bộ\\b"
+      - "(?i)\\bkhông\\s+phổ\\s+biến\\s+rộng\\s+rãi\\b"
+      - "(?i)\\binternal\\s+use\\s+only\\b"
+    file_globs:
+      - "**/*.md"
+      - "**/*.txt"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+      - "**/*.csv"
+    legal_citations:
+      - doc_id: vn-tt-115-2026-bqp
+        article: "Công tác bảo vệ bí mật nhà nước và quản lý tài liệu trong BQP"
+        clause: null
+        note: "Thông tư 115/2026/TT-BQP về kiểm soát tài liệu không thuộc diện công khai."
+      - doc_id: vn-luat-117-2025
+        article: "Nguyên tắc bảo vệ bí mật nhà nước và thông tin chưa công khai"
+        clause: null
+        note: "Kho lưu trữ chỉ tiếp nhận văn bản công khai có nguồn xác thực."
+    remediation: "Loại trừ tài liệu khỏi kho công khai và không tải lên AI trực tuyến; chỉ tiếp nhận nếu xác minh được nguồn công khai hợp lệ và ghi vết quyết định ngoại lệ."
+    allow_public_law_exception: true
+
+  - id: MDS-L3-003
+    layer: security_regulations
+    severity: red_flag
+    title: "Số liệu tài chính, dự toán ngân sách thực tế nghi thuộc danh mục mật"
+    description: "Phát hiện bảng/bản ghi dự toán, quyết toán hoặc kinh phí thực tế của đơn vị quốc phòng có nguy cơ thuộc Danh mục bí mật nhà nước lĩnh vực tài chính."
+    patterns:
+      - "(?i)(?:dự\\s*toán|quyết\\s*toán|ngân\\s*sách)\\s*(?:quốc\\s*phòng|đơn\\s*vị|thực\\s*tế)\\s*[:=]?\\s*\\d[\\d.,\\s]{3,}"
+    file_globs:
+      - "**/*.md"
+      - "**/*.txt"
+      - "**/*.csv"
+      - "**/*.json"
+      - "**/*.yaml"
+      - "**/*.yml"
+    legal_citations:
+      - doc_id: vn-qd-2165-2026
+        article: "Danh mục bí mật nhà nước lĩnh vực tài chính"
+        clause: null
+        note: "Quyết định 2165/QĐ-TTg ban hành danh mục BMNN lĩnh vực tài chính (bản công khai)."
+      - doc_id: vn-luat-117-2025
+        article: "Bảo vệ tài liệu, số liệu thuộc danh mục bí mật nhà nước"
+        clause: null
+        note: "Nghiêm cấm đưa số liệu tài chính mật lên môi trường không an toàn."
+    remediation: "Chuyển sang số liệu giả lập phục vụ kiểm thử và đánh dấu rõ ràng `[SỐ LIỆU GIẢ LẬP]`; di chuyển tệp gốc thật (nếu có) sang môi trường lưu trữ ngoại tuyến theo quy định."
+    allow_public_law_exception: false
+
+  - id: MDS-L3-004
+    layer: security_regulations
+    severity: high
+    title: "Cố tình bỏ qua/vô hiệu hóa cơ chế kiểm tra an toàn hoặc cổng kiểm duyệt"
+    description: "Phát hiện chỉ thị hoặc cấu hình bỏ qua kiểm tra an toàn, xác nhận tắt cổng kiểm soát bảo mật hoặc cho phép ghi đè không ghi vết."
+    patterns:
+      - "(?i)(?:skip_security_check|disable_shield|bypass_gate|no_security_audit)\\s*[:=]\\s*true"
+      - "(?i)--no-verify\\b"
+    file_globs:
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.sh"
+      - "**/*.ps1"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+    legal_citations:
+      - doc_id: vn-nd-330-2026
+        article: "Xử phạt vi phạm hành chính trong lĩnh vực an ninh mạng và bảo vệ DLCN"
+        clause: null
+        note: "Bỏ qua kiểm soát tuân thủ làm tăng rủi ro vi phạm hành chính theo Nghị định 330/2026/NĐ-CP."
+      - doc_id: vn-nd-63-2026
+        article: "Trách nhiệm chấp hành quy định bảo vệ bí mật nhà nước"
+        clause: null
+        note: "Đảm bảo không vô hiệu hóa cổng kiểm soát an toàn trước khi xuất bản/lưu trữ."
+    remediation: "Xóa cờ bỏ qua kiểm tra an toàn và giữ bắt buộc các cổng kiểm soát chất lượng, an toàn trước khi ghi nhận thay đổi."
+    allow_public_law_exception: false
+
+  - id: MDS-L3-005
+    layer: security_regulations
+    severity: medium
+    title: "Thiếu hồ sơ nguồn gốc hoặc trích dẫn văn bản ngoài danh mục chuẩn"
+    description: "Phát hiện tham chiếu đến tệp quy tắc hoặc văn bản có nhãn chưa xác minh nguồn công khai (unverified / draft-only / unknown-source)."
+    patterns:
+      - "(?i)public_source\\s*:\\s*(?:null|\"\"|''|unknown|unverified|chưa\\s*xác\\s*minh)"
+      - "(?i)source_verified\\s*:\\s*false"
+    file_globs:
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+      - "**/*.md"
+    legal_citations:
+      - doc_id: vn-luat-117-2025
+        article: "Kiểm soát tính công khai và nguồn gốc tài liệu"
+        clause: null
+        note: "Mọi văn bản đưa vào kho lưu trữ phải có nguồn công khai xác thực."
+      - doc_id: vn-luat-60-2024
+        article: "Chuẩn hóa siêu dữ liệu và độ tin cậy của dữ liệu"
+        clause: null
+        note: "Đảm bảo khả năng truy xuất nguồn gốc đầy đủ cho từng tài liệu."
+    remediation: "Cập nhật đầy đủ trường `public_source` từ Cổng thông tin điện tử Quốc hội, Chính phủ, Công báo hoặc Bộ Quốc phòng trước khi đưa vào áp dụng."
+    allow_public_law_exception: false
+
+  - id: MDS-L3-006
+    layer: security_regulations
+    severity: low
+    title: "Thiếu ghi chú quy trình báo cáo và ứng cứu sự cố an ninh"
+    description: "Tài liệu chính sách hoặc hướng dẫn triển khai có đánh dấu chưa hoàn thiện quy trình ứng cứu sự cố (`TODO` / `TBD` về sự cố)."
+    patterns:
+      - "(?i)(?:TODO|TBD)\\s*[:=-]?\\s*[^\\n]{0,60}(?:ứng\\s*cứu\\s*sự\\s*cố|incident\\s*response|báo\\s*cáo\\s*sự\\s*cố)"
+    file_globs:
+      - "**/*.md"
+      - "**/*.txt"
+      - "**/*.yaml"
+      - "**/*.yml"
+    legal_citations:
+      - doc_id: vn-nd-330-2026
+        article: "Trách nhiệm thông báo và khắc phục hậu quả vi phạm an ninh mạng/DLCN"
+        clause: null
+        note: "Chủ động thiết lập quy trình phản ứng và báo cáo khi xảy ra sự cố lộ lọt."
+      - doc_id: vn-tt-115-2026-bqp
+        article: "Trách nhiệm báo cáo khi xảy ra lộ, mất bí mật nhà nước"
+        clause: null
+        note: "Thông tư 115/2026/TT-BQP quy định quy trình xử lý sự cố trong Bộ Quốc phòng."
+    remediation: "Hoàn thiện mục quy trình phát hiện, khoanh vùng, báo cáo sự cố và đầu mối chịu trách nhiệm trước khi phát hành chính thức."
+    allow_public_law_exception: false
