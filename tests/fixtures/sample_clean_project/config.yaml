@@ -1,0 +1,5 @@
+# SYNTHETIC TEST DATA
+app_name: "sample-clean-offline"
+host: "127.0.0.1"
+offline_only: true
+public_source: "https://example.invalid/public-synthetic-doc"

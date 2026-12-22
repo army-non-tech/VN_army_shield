@@ -1,18 +1,17 @@
 # PROGRESS — VNArmy_shield
 
-## Wave 1 — Nền tảng Hợp đồng Dữ liệu & Kiểm kê 16 PDF (`PASS`)
-- **Commit:** `978a92c`
+## Tổng trạng thái: HOÀN TẤT (4/4 Wave `PASS` Verification Gate)
 
-## Wave 2 — Kho Tri thức 3 Tầng & Bộ Quy tắc SSOT (`PASS`)
-- **Commit:** `2c4c48c`
+- **Wave 1 (`978a92c`):** Nền tảng gói `vnarmy_shield`, 5 JSON Schema Draft 2020-12, `models.py`, `.gitignore`, `CONSTRAINTS.md`, tổ chức 16 PDF công khai (`corpus/raw/` & `corpus/excluded/`) kèm `SHA-256`, `registry/documents.yaml` & `registry/curation-decisions.yaml`.
+- **Wave 2 (`2c4c48c`):** 3 tệp trích yếu tầng `knowledge/layers/01..03-*.md` (32 mục `KB-`, phủ 14/14 văn bản `accepted`) và 3 tệp SSOT quy tắc `rules/core-shield.yaml`, `rules/audit-checks.yaml`, `rules/scoring-policy.yaml`.
+- **Wave 3 (`8a435d5`):** Động cơ lõi `src/vnarmy_shield/` (`registry.py`, `redaction.py`, `scanner.py`, `scorer.py`, `reporter.py`, `compiler.py`, 6 `templates/*.tmpl`, `cli.py`, `__main__.py`).
+- **Wave 4 (Hoàn tất):**
+  - Bộ test `pytest` ngoại tuyến (100% dữ liệu giả lập): **26/26 passed**.
+  - Sinh tự động 6 gói Tấm khiên đa Agent (`adapters/*`) + `knowledge/coverage-matrix.md`.
+  - Hoàn thiện tài liệu `README.md`, `docs/ARCHITECTURE.md`, `docs/EXTENDING.md`.
+  - Verification Gate tổng thể (`reviewer` độc lập Neon Medium): **`PASS`** (0 blocker).
 
-## Wave 3 — Động cơ Lõi, Trình biên dịch Đa Agent & CLI (`PASS`)
-- **Trạng thái:** Hoàn tất & đã qua Verification Gate (`reviewer` Neon Medium tái kiểm tra: `PASS`, 0 blocker sau khi sửa 2 blocker về đường dẫn adapter và `target_name` khi `audit .`).
-- **Đã hoàn thành:**
-  - `src/vnarmy_shield/registry.py` (kiểm định schema, SHA-256, chống chồng chéo, độ phủ 3 tầng, tra cứu ngoại tuyến, sinh `coverage-matrix.md`).
-  - `src/vnarmy_shield/redaction.py`, `scanner.py`, `scorer.py`, `reporter.py` (động cơ Mức 2: quét read-only, phân loại `unscanned`, điểm 35/35/30 + chuẩn hóa `N/A`, Red Flag ≤ 3.0, ẩn danh hóa trích đoạn nhạy cảm).
-  - `src/vnarmy_shield/compiler.py`, `templates/*.tmpl` (6 nền tảng Agent), `cli.py`, `__main__.py` (`validate`, `build-adapters`, `audit`, `lookup`).
-- **Lệnh kiểm chứng gần nhất:** `python -m vnarmy_shield validate` (0 lỗi), `lookup`, E2E `audit` (clean 10.0 pass; red-flag 3.0 fail + redaction + unscanned), `compile_adapters` + `_validate_adapters` (6/6 pass).
-
-## Việc kế tiếp
-- **Wave 4:** Bộ kiểm thử toàn diện `tests/` (100% dữ liệu giả lập), sinh trọn bộ `adapters/*` + `knowledge/coverage-matrix.md`, và hoàn thiện `README.md`, `docs/ARCHITECTURE.md`, `docs/EXTENDING.md`.
+## Lệnh kiểm chứng gần nhất
+- `$env:PYTHONPATH="src"; pytest -v` → **26 passed** (0 failed, 0 skipped).
+- `$env:PYTHONPATH="src"; python -m vnarmy_shield validate --check-adapters` → **`[OK] Kho VNArmy Shield hợp lệ (0 lỗi).`**
+- `git ls-files "*.pdf"` → trống (16 tệp PDF gốc bảo toàn cục bộ, không làm phình Git repo).
