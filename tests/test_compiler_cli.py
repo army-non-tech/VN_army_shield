@@ -51,7 +51,11 @@ def test_compile_adapters_outputs_six_targets_within_word_limits(
 
 
 def test_cli_validate_and_lookup(repo_root: Path) -> None:
-    val_proc = _run_cli(repo_root, "validate", "--repo-root", str(repo_root), "--check-adapters")
+    has_local_pdfs = any((repo_root / "corpus" / "raw").glob("*.pdf"))
+    validate_args = ["validate", "--repo-root", str(repo_root), "--check-adapters"]
+    if not has_local_pdfs:
+        validate_args.append("--no-sha256")
+    val_proc = _run_cli(repo_root, *validate_args)
     assert val_proc.returncode == 0, val_proc.stderr + val_proc.stdout
     assert "[OK]" in val_proc.stdout
 

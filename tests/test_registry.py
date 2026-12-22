@@ -33,7 +33,8 @@ def _write_yaml(path: Path, data: dict) -> None:
 
 
 def test_validate_real_repository_passes(repo_root: Path) -> None:
-    errors = validate_repository(repo_root, check_sha256=True, check_adapters=True)
+    has_local_pdfs = any((repo_root / "corpus" / "raw").glob("*.pdf"))
+    errors = validate_repository(repo_root, check_sha256=has_local_pdfs, check_adapters=True)
     assert errors == [], f"Unexpected validation errors: {errors}"
 
 
