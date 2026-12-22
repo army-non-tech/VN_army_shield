@@ -1,6 +1,6 @@
 # VN_army_shield
 
-Kho lưu trữ văn bản pháp luật công khai về **Bảo mật quân sự** và **Tấm khiên bảo mật đa AI Agent 2 mức**, thiết kế theo nguyên tắc **Offline-First** (hoạt động hoàn toàn cục bộ, không phụ thuộc mạng Internet).
+> Là một người không chuyên về kỹ thuật bắt đầu tiếp cận công nghệ qua *vibe coding*, tôi nhận thấy rào cản lớn nhất khi ứng dụng AI là xác định ranh giới giữa dữ liệu thông thường với các phạm trù đặc thù của bí mật nhà nước và bí mật quân sự. **`VN_army_shield`** ra đời từ chính nhu cầu thực tiễn đó, nhằm phục vụ quá trình tự học, đổi mới sáng tạo của bản thân và chia sẻ hoàn toàn phi thương mại tới những người có cùng trăn trở. Kho lưu trữ này tổng hợp hệ thống văn bản quy phạm pháp luật công khai, chuyển hóa thành bộ quy tắc bảo mật hai mức và hoạt động ngoại tuyến (**Offline-First**) cho nhiều nền tảng AI Agent phổ biến. Toàn bộ dự án tuân thủ nguyên tắc chỉ dùng nguồn công khai chính thức cùng dữ liệu giả lập, tuyệt đối không chứa tài liệu mật hay thông tin nội bộ, tạo lớp phòng vệ chủ động ngay từ bước đầu tiếp cận công nghệ.
 
 > [!IMPORTANT]
 > Kho này **chỉ lưu trữ văn bản quy phạm pháp luật công khai** (nguồn Công báo / cổng thông tin điện tử chính thức) và **ví dụ giả lập**. Tuyệt đối không đưa tài liệu mật, quân số thật, số liệu tài chính thật, sơ đồ mạng/IP nội bộ thật hoặc dữ liệu cá nhân thật vào repo hoặc gửi lên dịch vụ AI trực tuyến.
