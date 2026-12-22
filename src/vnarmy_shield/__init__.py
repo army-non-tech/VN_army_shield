@@ -1,4 +1,4 @@
-"""VNArmy Shield — offline-first military defense security tooling."""
+"""VN_army_shield — offline-first military defense security tooling."""
 
 __version__ = "0.1.0"
 

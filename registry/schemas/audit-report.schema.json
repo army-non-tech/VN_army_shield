@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://vnarmy-shield.local/schemas/audit-report.schema.json",
-  "title": "VNArmy Shield Level-2 Audit Report",
+  "title": "VN_army_shield Level-2 Audit Report",
   "description": "Schema khóa cấu trúc báo cáo thẩm định Mức 2 dạng JSON.",
   "type": "object",
   "additionalProperties": false,

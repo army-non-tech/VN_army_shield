@@ -1,4 +1,4 @@
-# VNArmy Shield — Compact Rules (Generic AI Agent)
+# VN_army_shield — Compact Rules (Generic AI Agent)
 
 > Bản rút gọn dùng chung (≤ 1000 từ) | Schema: `1.0` | Không nạp toàn văn luật ở Mức 1.
 

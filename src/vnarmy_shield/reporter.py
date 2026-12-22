@@ -22,7 +22,10 @@ _VERDICT_LABELS_VI: dict[str, str] = {
 }
 
 
-def report_to_dict(report: AuditReport) -> dict[str, Any]:
+def report_to_dict(
+    report: AuditReport,
+    redaction_patterns: list[str] | None = None,
+) -> dict[str, Any]:
     """Convert AuditReport to a JSON-serializable dict matching audit-report.schema.json."""
     return {
         "schema_version": report.schema_version,
@@ -50,7 +53,10 @@ def report_to_dict(report: AuditReport) -> dict[str, Any]:
             for ls in (report.layer_scores[layer],)
         },
         "red_flag_triggered": bool(report.red_flag_triggered),
-        "red_flag_reasons": list(report.red_flag_reasons),
+        "red_flag_reasons": [
+            redact_text(reason, redaction_patterns)
+            for reason in report.red_flag_reasons
+        ],
         "total_score": float(report.total_score),
         "verdict": report.verdict,
         "findings": [
@@ -61,7 +67,7 @@ def report_to_dict(report: AuditReport) -> dict[str, Any]:
                 "title": f.title,
                 "file_path": f.file_path,
                 "line": f.line,
-                "excerpt": f.excerpt,
+                "excerpt": redact_text(f.excerpt, redaction_patterns),
                 "legal_citations": [
                     {
                         "doc_id": c.doc_id,
@@ -197,6 +203,10 @@ def save_report(
 ) -> Path:
     """Write audit report to UTF-8 file in 'markdown' or 'json' format."""
     target = Path(output_path)
+    if target.is_symlink():
+        raise ValueError(f"Refusing to write audit report through symlink: {output_path}")
+    if target.exists() and target.is_dir():
+        raise ValueError(f"Report output path is an existing directory: {output_path}")
     normalized_fmt = fmt.lower()
     if normalized_fmt not in {"markdown", "json"}:
         raise ValueError(f"Unsupported report format: {fmt}")
@@ -205,15 +215,7 @@ def save_report(
     if normalized_fmt == "markdown":
         content = render_markdown(report, redaction_patterns=redaction_patterns)
     else:
-        payload = report_to_dict(report)
-        for finding_dict in payload["findings"]:
-            finding_dict["excerpt"] = redact_text(
-                finding_dict["excerpt"], redaction_patterns
-            )
-        payload["red_flag_reasons"] = [
-            redact_text(reason, redaction_patterns)
-            for reason in payload["red_flag_reasons"]
-        ]
+        payload = report_to_dict(report, redaction_patterns=redaction_patterns)
         content = json.dumps(payload, ensure_ascii=False, indent=2)
 
     target.write_text(content, encoding="utf-8")

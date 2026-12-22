@@ -1,4 +1,4 @@
-# Kiến trúc VNArmy_shield
+# Kiến trúc VN_army_shield
 
 Tài liệu mô tả kiến trúc 4 lớp hướng dữ liệu (data-driven), luồng biên dịch một chiều, hợp đồng 5 JSON Schema, mô hình chấm điểm Mức 2 và chính sách che dữ liệu nhạy cảm.
 

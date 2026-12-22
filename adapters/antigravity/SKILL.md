@@ -3,7 +3,7 @@ name: vnarmy-shield
 description: "Tấm khiên bảo mật quân sự 2 mức (Offline-First): Mức 1 chạy ngầm phát cảnh báo sớm dấu mật/dữ liệu thật/vi phạm kỹ thuật; Mức 2 soát xét toàn dự án theo 3 tầng (Hạ tầng kỹ thuật, Quản trị dữ liệu, Quy định an ninh) khi người dùng đồng ý."
 ---
 
-# VNArmy Shield — Kỹ năng Bảo mật Quân sự (Antigravity)
+# VN_army_shield — Kỹ năng Bảo mật Quân sự (Antigravity)
 
 > Bản tiêu chuẩn (Mức 1 ≤ 2500 từ) | Schema: `1.0` | Nguồn quy tắc lõi duy nhất. Không nạp toàn văn văn bản luật ở Mức 1.
 

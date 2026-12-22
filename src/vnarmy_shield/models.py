@@ -1,4 +1,4 @@
-"""Immutable data models and constants for VNArmy Shield."""
+"""Immutable data models and constants for VN_army_shield."""
 
 from __future__ import annotations
 

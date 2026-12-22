@@ -1,4 +1,4 @@
-name: CI — Validate & Test VNArmy_shield
+name: CI — Validate & Test VN_army_shield
 
 on:
   push:

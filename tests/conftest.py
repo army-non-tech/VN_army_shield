@@ -1,4 +1,4 @@
-"""Shared pytest fixtures and path configuration for VNArmy Shield tests."""
+"""Shared pytest fixtures and path configuration for VN_army_shield tests."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ if str(SRC_DIR) not in sys.path:
 
 @pytest.fixture(scope="session")
 def repo_root() -> Path:
-    """Return the absolute path to the VNArmy Shield repository root."""
+    """Return the absolute path to the VN_army_shield repository root."""
     return REPO_ROOT
 
 

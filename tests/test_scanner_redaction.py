@@ -135,3 +135,66 @@ def test_scan_missing_target_raises_file_not_found(repo_root: Path, tmp_path: Pa
     _, rules, _ = load_rules(repo_root)
     with pytest.raises(FileNotFoundError):
         scan_target(tmp_path / "does_not_exist", rules)
+
+
+def test_scan_rejects_untrusted_public_law_exception_bypass(
+    repo_root: Path, tmp_path: Path
+) -> None:
+    _, rules, _ = load_rules(repo_root)
+    bypass_doc = tmp_path / "bypass.md"
+    bypass_doc.write_text(
+        "<!-- PUBLIC_LAW_EXCEPTION: fake reason without official URL -->\n"
+        "public_source: https://untrusted.example/doc\n"
+        "Tài liệu TUYỆT MẬT chỉ LƯU HÀNH NỘI BỘ.\n",
+        encoding="utf-8",
+    )
+    findings, scanned_count, _ = scan_target(tmp_path, rules)
+    assert scanned_count == 1
+    found_ids = {f.rule_id for f in findings}
+    assert "MDS-L3-001" in found_ids
+    assert "MDS-L3-002" in found_ids
+
+
+def test_redact_text_preserves_defaults_and_masks_pem_header_and_github_token() -> None:
+    fake_gh = "ghp_" + "A" * 36
+    pem_line = "-----BEGIN RSA PRIVATE KEY-----"
+    # Even when passing custom patterns without PEM/GitHub patterns, defaults stay active.
+    redacted = redact_text(f"{pem_line} token={fake_gh}", patterns=[r"CUSTOM_SECRET"])
+    assert "BEGIN RSA PRIVATE KEY" not in redacted
+    assert fake_gh not in redacted
+    assert "[REDACTED]" in redacted
+
+
+def test_mds_l2_002_no_false_positive_on_plain_word_toa_do(
+    repo_root: Path, tmp_path: Path
+) -> None:
+    _, rules, _ = load_rules(repo_root)
+    doc = tmp_path / "notes.md"
+    doc.write_text("Tài liệu giải thích khái niệm tọa độ và coordinates chung.\n", encoding="utf-8")
+    findings, _, _ = scan_target(tmp_path, rules)
+    assert not any(f.rule_id == "MDS-L2-002" for f in findings)
+
+    real_coords = tmp_path / "coords.md"
+    real_coords.write_text("tọa độ: 21.0285, 105.8542\n", encoding="utf-8")
+    findings2, _, _ = scan_target(tmp_path, rules)
+    assert any(f.rule_id == "MDS-L2-002" for f in findings2)
+
+
+def test_report_to_dict_redacts_json_and_save_report_blocks_directory(
+    repo_root: Path, tmp_path: Path
+) -> None:
+    from vnarmy_shield.reporter import report_to_dict, save_report
+    from vnarmy_shield.scorer import score_audit
+
+    _, rules, policy = load_rules(repo_root)
+    bad_file = tmp_path / "cccd_012345678901.md"
+    bad_file.write_text("CCCD: 012345678901\n", encoding="utf-8")
+    findings, scanned, unscanned = scan_target(tmp_path, rules)
+    report = score_audit("test_target", findings, scanned, unscanned, policy)
+
+    payload = report_to_dict(report)
+    assert all("012345678901" not in r for r in payload["red_flag_reasons"])
+    assert all("012345678901" not in f["excerpt"] for f in payload["findings"])
+
+    with pytest.raises(ValueError):
+        save_report(report, tmp_path, fmt="json")

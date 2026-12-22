@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://vnarmy-shield.local/schemas/documents.schema.json",
-  "title": "VNArmy Shield Public Documents Registry",
+  "title": "VN_army_shield Public Documents Registry",
   "description": "Schema khóa chuẩn danh mục văn bản công khai theo 3 tầng bảo mật quân sự.",
   "type": "object",
   "additionalProperties": false,

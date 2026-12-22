@@ -1,4 +1,4 @@
-# PROGRESS — VNArmy_shield
+# PROGRESS — VN_army_shield
 
 ## Tổng trạng thái: HOÀN TẤT (4/4 Wave `PASS` Verification Gate)
 
@@ -13,5 +13,5 @@
 
 ## Lệnh kiểm chứng gần nhất
 - `$env:PYTHONPATH="src"; pytest -v` → **26 passed** (0 failed, 0 skipped).
-- `$env:PYTHONPATH="src"; python -m vnarmy_shield validate --check-adapters` → **`[OK] Kho VNArmy Shield hợp lệ (0 lỗi).`**
+- `$env:PYTHONPATH="src"; python -m vnarmy_shield validate --check-adapters` → **`[OK] Kho VN_army_shield hợp lệ (0 lỗi).`**
 - `git ls-files "*.pdf"` → trống (16 tệp PDF gốc bảo toàn cục bộ, không làm phình Git repo).

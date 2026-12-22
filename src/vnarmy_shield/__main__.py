@@ -1,4 +1,4 @@
-"""Allow running VNArmy Shield via `python -m vnarmy_shield`."""
+"""Allow running VN_army_shield via `python -m vnarmy_shield`."""
 
 from __future__ import annotations
 

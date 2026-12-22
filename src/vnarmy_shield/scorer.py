@@ -1,4 +1,4 @@
-"""Scoring engine for VNArmy Shield Level-2 audits."""
+"""Scoring engine for VN_army_shield Level-2 audits."""
 
 from __future__ import annotations
 

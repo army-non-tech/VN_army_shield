@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://vnarmy-shield.local/schemas/scoring-policy.schema.json",
-  "title": "VNArmy Shield Scoring Policy",
+  "title": "VN_army_shield Scoring Policy",
   "description": "Schema khóa chính sách chấm điểm 3 tầng thang 10 và quy tắc Red Flag cho Mức 2.",
   "type": "object",
   "additionalProperties": false,

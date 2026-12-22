@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://vnarmy-shield.local/schemas/curation-decisions.schema.json",
-  "title": "VNArmy Shield Curation Decisions",
+  "title": "VN_army_shield Curation Decisions",
   "description": "Schema ghi nhận quyết định sàng lọc từng văn bản qua 4 cổng kiểm soát chất lượng.",
   "type": "object",
   "additionalProperties": false,

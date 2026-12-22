@@ -24,9 +24,21 @@ redaction_patterns:
     pattern: "-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----[\\s\\S]{0,4096}-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
     replacement: "[REDACTED_PRIVATE_KEY]"
 
+  - name: private_key_header
+    pattern: "-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
+    replacement: "[REDACTED_PRIVATE_KEY]"
+
   - name: openai_or_anthropic_api_key
     pattern: "\\bsk-[A-Za-z0-9_-]{16,}\\b"
     replacement: "[REDACTED_API_KEY]"
+
+  - name: github_token
+    pattern: "\\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\\b|\\bgithub_pat_[A-Za-z0-9_]{22,}\\b"
+    replacement: "[REDACTED_GITHUB_TOKEN]"
+
+  - name: jwt_token
+    pattern: "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b"
+    replacement: "[REDACTED_JWT]"
 
   - name: aws_access_key_id
     pattern: "\\bAKIA[0-9A-Z]{16}\\b"

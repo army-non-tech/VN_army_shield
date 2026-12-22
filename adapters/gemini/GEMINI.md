@@ -1,4 +1,4 @@
-# VNArmy Shield — Chỉ dẫn Bảo mật Quân sự (Gemini)
+# VN_army_shield — Chỉ dẫn Bảo mật Quân sự (Gemini)
 
 > Bản tiêu chuẩn (Mức 1 chạy ngầm ≤ 2500 từ) | Phiên bản schema: `1.0` | Sinh tự động từ nguồn quy tắc lõi (Offline-First). Không nạp toàn văn văn bản luật ở Mức 1.
 

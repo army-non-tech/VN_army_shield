@@ -1,4 +1,4 @@
-"""Command-line interface for VNArmy Shield (Offline-First)."""
+"""Command-line interface for VN_army_shield (Offline-First)."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
             print(f"  - {err}")
         return 1
 
-    print("[OK] Kho VNArmy Shield hợp lệ (0 lỗi).")
+    print("[OK] Kho VN_army_shield hợp lệ (0 lỗi).")
     return 0
 
 
@@ -120,18 +120,22 @@ def _cmd_audit(args: argparse.Namespace) -> int:
         return 1
 
     if args.format == "json":
-        payload = reporter.report_to_dict(report)
+        payload = reporter.report_to_dict(report, redaction_patterns=redaction_patterns)
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
         print(reporter.render_markdown(report, redaction_patterns=redaction_patterns))
 
     if args.save_report:
-        saved = reporter.save_report(
-            report,
-            Path(args.save_report),
-            fmt=args.format,
-            redaction_patterns=redaction_patterns,
-        )
+        try:
+            saved = reporter.save_report(
+                report,
+                Path(args.save_report),
+                fmt=args.format,
+                redaction_patterns=redaction_patterns,
+            )
+        except (ValueError, OSError) as exc:
+            print(f"[ERROR] Không thể lưu báo cáo: {exc}", file=sys.stderr)
+            return 1
         print(f"\n[INFO] Đã lưu báo cáo: {saved}", file=sys.stderr)
 
     return 0
@@ -168,11 +172,11 @@ def _cmd_lookup(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="vnarmy_shield",
-        description="VNArmy Shield — Kho lưu trữ & Tấm khiên bảo mật quân sự 2 mức (Offline-First).",
+        description="VN_army_shield — Kho lưu trữ & Tấm khiên bảo mật quân sự 2 mức (Offline-First).",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    p_val = subparsers.add_parser("validate", help="Kiểm tra tính hợp lệ của kho VNArmy Shield.")
+    p_val = subparsers.add_parser("validate", help="Kiểm tra tính hợp lệ của kho VN_army_shield.")
     p_val.add_argument("--repo-root", default=".", help="Đường dẫn gốc của repo (mặc định: .).")
     p_val.add_argument("--no-sha256", action="store_true", help="Bỏ qua kiểm tra SHA-256 tệp PDF.")
     p_val.add_argument(

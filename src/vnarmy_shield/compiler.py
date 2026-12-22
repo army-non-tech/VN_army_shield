@@ -1,4 +1,4 @@
-"""Multi-agent adapter compiler for VNArmy Shield (Level 1 templates only)."""
+"""Multi-agent adapter compiler for VN_army_shield (Level 1 templates only)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-# VNArmy Shield — AGENTS.md (Codex)
+# VN_army_shield — AGENTS.md (Codex)
 
 > Bản tiêu chuẩn (Mức 1 ≤ 2500 từ) | Schema: `1.0` | Nguồn quy tắc lõi duy nhất (Offline-First). Không nạp toàn văn văn bản luật ở Mức 1.
 

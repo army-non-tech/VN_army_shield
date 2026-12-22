@@ -10,6 +10,9 @@ DEFAULT_REDACTION_PATTERNS: tuple[str, ...] = (
     r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----[\s\S]{0,4096}-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----",
     r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----",
     r"\bsk-[A-Za-z0-9_-]{16,}\b",
+    r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b",
+    r"\bgithub_pat_[A-Za-z0-9_]{22,}\b",
+    r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b",
     r"\bAKIA[0-9A-Z]{16}\b",
     r"\bAIza[0-9A-Za-z_-]{35}\b",
     r"(?i)\bBearer\s+[A-Za-z0-9._-]{16,}",
@@ -26,7 +29,13 @@ def redact_text(text: str, patterns: list[str] | None = None) -> str:
     if not text:
         return ""
 
-    active_patterns = patterns if patterns is not None else list(DEFAULT_REDACTION_PATTERNS)
+    active_patterns = list(DEFAULT_REDACTION_PATTERNS)
+    if patterns:
+        seen = set(active_patterns)
+        for p in patterns:
+            if p and p not in seen:
+                active_patterns.append(p)
+                seen.add(p)
     redacted = text
     for raw_pattern in active_patterns:
         if not raw_pattern:

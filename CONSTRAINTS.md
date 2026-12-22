@@ -1,6 +1,6 @@
-# CONSTRAINTS — Khóa Sàn Chất Lượng Dự Án (`VNArmy_shield`)
+# CONSTRAINTS — Khóa Sàn Chất Lượng Dự Án (`VN_army_shield`)
 
-Tài liệu này khóa cứng các ngưỡng chất lượng và an toàn tối thiểu cho kho lưu trữ `VNArmy_shield`. Mọi đóng góp, nhánh triển khai và bản phát hành PHẢI tuân thủ tuyệt đối.
+Tài liệu này khóa cứng các ngưỡng chất lượng và an toàn tối thiểu cho kho lưu trữ `VN_army_shield`. Mọi đóng góp, nhánh triển khai và bản phát hành PHẢI tuân thủ tuyệt đối.
 
 ## 1. Bảo mật & An toàn Dữ liệu (NON-NEGOTIABLE)
 - **Cấm tài liệu mật / nội bộ:** TUYỆT ĐỐI KHÔNG đưa tài liệu mang dấu độ mật (`Tuyệt mật`, `Tối mật`, `Mật`), văn bản lưu hành nội bộ không công khai, PII thật, tên đơn vị cụ thể, địa chỉ IP/tên miền nội bộ hoặc khóa bí mật vào kho lưu trữ.

@@ -1,4 +1,4 @@
-# VNArmy Shield — Chỉ dẫn tùy chỉnh (ChatGPT / Web Agent)
+# VN_army_shield — Chỉ dẫn tùy chỉnh (ChatGPT / Web Agent)
 
 > Bản rút gọn (≤ 1000 từ) | Schema: `1.0` | Offline-First. Không nạp toàn văn luật ở Mức 1.
 

@@ -1,4 +1,4 @@
-# VNArmy Shield — Quy tắc Bảo mật Quân sự (Claude)
+# VN_army_shield — Quy tắc Bảo mật Quân sự (Claude)
 
 > Bản tiêu chuẩn (Mức 1 chạy ngầm ≤ 2500 từ) | Phiên bản schema: `1.0` | Nguồn quy tắc lõi duy nhất (Offline-First). Không nạp toàn văn văn bản luật ở Mức 1.
 

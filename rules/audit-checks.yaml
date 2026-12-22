@@ -222,7 +222,7 @@ checks:
     description: "Phát hiện dấu hiệu ghi nhận quân số cụ thể, tọa độ vị trí thực tế hoặc sơ đồ địa chỉ IP nội bộ trong tệp dự án chưa có nhãn giả lập."
     patterns:
       - "(?i)(?:quân\\s*số|biên\\s*chế)\\s*[:=]\\s*\\d{1,6}\\b"
-      - "(?i)(?:tọa\\s*độ|coordinates?|lat(?:itude)?\\s*[:=]\\s*\\d{1,2}\\.\\d{4,})"
+      - "(?i)(?:tọa\\s*độ|coordinates?|lat(?:itude)?)\\s*[:=]\\s*-?\\d{1,3}\\.\\d{4,}"
       - "(?i)(?:sơ\\s*đồ\\s*mạng\\s*nội\\s*bộ|bảng\\s*phân\\s*hoạch\\s*ip\\s*nội\\s*bộ)"
     file_globs:
       - "**/*.md"
@@ -396,6 +396,9 @@ checks:
       - "**/*.yml"
       - "**/*.json"
       - "**/*.csv"
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
     legal_citations:
       - doc_id: vn-tt-115-2026-bqp
         article: "Công tác bảo vệ bí mật nhà nước và quản lý tài liệu trong BQP"
@@ -422,6 +425,9 @@ checks:
       - "**/*.json"
       - "**/*.yaml"
       - "**/*.yml"
+      - "**/*.py"
+      - "**/*.js"
+      - "**/*.ts"
     legal_citations:
       - doc_id: vn-qd-2165-2026
         article: "Danh mục bí mật nhà nước lĩnh vực tài chính"

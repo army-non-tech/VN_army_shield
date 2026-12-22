@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://vnarmy-shield.local/schemas/rules.schema.json",
-  "title": "VNArmy Shield Rules Schema",
+  "title": "VN_army_shield Rules Schema",
   "description": "Schema xác thực cả rules/core-shield.yaml (Mức 1) và rules/audit-checks.yaml (Mức 2).",
   "oneOf": [
     {

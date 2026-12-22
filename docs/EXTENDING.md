@@ -1,4 +1,4 @@
-# Sổ tay bảo trì & mở rộng VNArmy_shield
+# Sổ tay bảo trì & mở rộng VN_army_shield
 
 Tài liệu hướng dẫn từng bước để duy trì, cập nhật pháp lý dài hạn và tích hợp thêm AI Agent mới vào repo. Mọi thao tác đều chạy ngoại tuyến (Offline-First).
 
