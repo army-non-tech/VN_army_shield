@@ -1,0 +1,18 @@
+# Local assistant & tool metadata
+.gemini/
+
+# Python artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Raw / excluded source PDFs (kept read-only locally, not committed)
+corpus/raw/*.pdf
+corpus/excluded/*.pdf
+
+# Generated local audit reports (only written when user opts in)
+audit-report-*.md
+audit-report-*.json

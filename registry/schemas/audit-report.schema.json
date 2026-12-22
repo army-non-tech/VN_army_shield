@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vnarmy-shield.local/schemas/audit-report.schema.json",
+  "title": "VNArmy Shield Level-2 Audit Report",
+  "description": "Schema khóa cấu trúc báo cáo thẩm định Mức 2 dạng JSON.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "target_name",
+    "mode",
+    "coverage",
+    "layer_scores",
+    "red_flag_triggered",
+    "red_flag_reasons",
+    "total_score",
+    "verdict",
+    "findings",
+    "remediations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    },
+    "layer_scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technical_infrastructure",
+        "data_governance",
+        "security_regulations"
+      ],
+      "properties": {
+        "technical_infrastructure": {
+          "$ref": "#/$defs/layerScore"
+        },
+        "data_governance": {
+          "$ref": "#/$defs/layerScore"
+        },
+        "security_regulations": {
+          "$ref": "#/$defs/layerScore"
+        }
+      }
+    },
+    "red_flag_triggered": {
+      "type": "boolean"
+    },
+    "red_flag_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "total_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "conditional",
+        "fail"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "remediations": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "title",
+              "action"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "layerId": {
+      "type": "string",
+      "enum": [
+        "technical_infrastructure",
+        "data_governance",
+        "security_regulations"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "red_flag",
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "unscannedFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "reason"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scanned_files",
+        "unscanned_files",
+        "coverage_ratio",
+        "unscanned_list"
+      ],
+      "properties": {
+        "scanned_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unscanned_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unscanned_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unscannedFile"
+          }
+        }
+      }
+    },
+    "layerScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "applicable",
+        "weight",
+        "score",
+        "findings_count"
+      ],
+      "properties": {
+        "layer": {
+          "$ref": "#/$defs/layerId"
+        },
+        "applicable": {
+          "type": "boolean"
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10
+        },
+        "findings_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "legalCitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc_id",
+        "article",
+        "clause",
+        "note"
+      ],
+      "properties": {
+        "doc_id": {
+          "type": "string",
+          "pattern": "^vn-[a-z0-9-]+$"
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clause": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "layer",
+        "severity",
+        "title",
+        "file_path",
+        "line",
+        "excerpt",
+        "legal_citations",
+        "remediation"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "layer": {
+          "$ref": "#/$defs/layerId"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "excerpt": {
+          "type": "string"
+        },
+        "legal_citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/legalCitation"
+          }
+        },
+        "remediation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

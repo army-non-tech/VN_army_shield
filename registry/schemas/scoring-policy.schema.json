@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vnarmy-shield.local/schemas/scoring-policy.schema.json",
+  "title": "VNArmy Shield Scoring Policy",
+  "description": "Schema khóa chính sách chấm điểm 3 tầng thang 10 và quy tắc Red Flag cho Mức 2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "layer_weights",
+    "severity_penalties",
+    "thresholds",
+    "red_flag_score_cap",
+    "na_layer_rebalance",
+    "redaction_patterns"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layer_weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technical_infrastructure",
+        "data_governance",
+        "security_regulations"
+      ],
+      "properties": {
+        "technical_infrastructure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "data_governance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "security_regulations": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "severity_penalties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "red_flag",
+        "high",
+        "medium",
+        "low"
+      ],
+      "properties": {
+        "red_flag": {
+          "type": "number",
+          "minimum": 0
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0
+        },
+        "medium": {
+          "type": "number",
+          "minimum": 0
+        },
+        "low": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pass_min",
+        "conditional_min"
+      ],
+      "properties": {
+        "pass_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "conditional_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "red_flag_score_cap": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "na_layer_rebalance": {
+      "type": "boolean"
+    },
+    "redaction_patterns": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "pattern",
+              "replacement"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pattern": {
+                "type": "string",
+                "minLength": 1
+              },
+              "replacement": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

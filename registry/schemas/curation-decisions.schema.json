@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vnarmy-shield.local/schemas/curation-decisions.schema.json",
+  "title": "VNArmy Shield Curation Decisions",
+  "description": "Schema ghi nhận quyết định sàng lọc từng văn bản qua 4 cổng kiểm soát chất lượng.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_date",
+    "decisions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/curationDecision"
+      }
+    }
+  },
+  "$defs": {
+    "curationGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate1_public_safe",
+        "gate2_layer_non_overlap",
+        "gate3_metadata_traceable",
+        "gate4_constitution_aligned"
+      ],
+      "properties": {
+        "gate1_public_safe": {
+          "type": "boolean"
+        },
+        "gate2_layer_non_overlap": {
+          "type": "boolean"
+        },
+        "gate3_metadata_traceable": {
+          "type": "boolean"
+        },
+        "gate4_constitution_aligned": {
+          "type": "boolean"
+        }
+      }
+    },
+    "curationDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_filename",
+        "stored_path",
+        "doc_id",
+        "sha256",
+        "decision",
+        "primary_layer",
+        "gates",
+        "rationale",
+        "security_exception_note"
+      ],
+      "properties": {
+        "source_filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stored_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^vn-[a-z0-9-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "deferred",
+            "rejected"
+          ]
+        },
+        "primary_layer": {
+          "type": "string",
+          "enum": [
+            "technical_infrastructure",
+            "data_governance",
+            "security_regulations",
+            "out_of_scope"
+          ]
+        },
+        "gates": {
+          "$ref": "#/$defs/curationGates"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "security_exception_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

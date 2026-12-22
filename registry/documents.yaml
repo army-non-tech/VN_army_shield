@@ -1,0 +1,376 @@
+schema_version: "1.0"
+
+layers:
+  - id: technical_infrastructure
+    name_vi: "Hạ tầng kỹ thuật"
+    name_en: "Technical Infrastructure"
+    scope: "An toàn hệ thống thông tin, phân vùng và cách ly mạng (air-gap/network segmentation), bảo mật thiết bị đầu cuối, phần cứng, mật mã truyền dẫn và kiểm soát truy cập kỹ thuật."
+  - id: data_governance
+    name_vi: "Quản trị dữ liệu"
+    name_en: "Data Governance"
+    scope: "Phân loại dữ liệu, bảo vệ dữ liệu cá nhân, kiểm soát vòng đời dữ liệu, lưu trữ cục bộ, sao lưu/phục hồi, truy vết nhật ký và chống thất thoát dữ liệu (DLP)."
+  - id: security_regulations
+    name_vi: "Quy định an ninh"
+    name_en: "Security Regulations & Compliance"
+    scope: "Hành lang pháp lý, quy chế quản lý an toàn thông tin, bảo vệ bí mật nhà nước, tiêu chuẩn đánh giá tuân thủ, quy trình ứng cứu sự cố, trách nhiệm pháp lý và xử phạt vi phạm."
+
+documents:
+  - id: vn-luat-116-2025
+    number: "116/2025/QH15"
+    title: "Luật An ninh mạng"
+    doc_type: law
+    issuer: "Quốc hội"
+    issued_date: "2025"
+    public_source: "Cổng thông tin điện tử Quốc hội / Công báo nước CHXHCN Việt Nam (bản gốc công khai)"
+    primary_layer: technical_infrastructure
+    cross_cutting_layers:
+      - security_regulations
+      - data_governance
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/luat116-2025.pdf"
+    sha256: "eded93a3e2820913c6d0801a24977b4588d65c7da1838a952e43faed9af78b08"
+    page_count: 37
+    text_extractable: false
+    relations:
+      - type: amends
+        target_id: vn-luat-60-2024
+        note: "Sửa đổi, bổ sung một số điều của Luật Dữ liệu số 60/2024/QH15."
+    public_keyword_exception: null
+    summary: "Luật An ninh mạng nền tảng công khai (37 trang, bản PDF scan); sửa đổi một phần Luật Dữ liệu 60/2024/QH15 và bao phủ trọng tâm tầng Hạ tầng kỹ thuật kèm liên tầng Quy định an ninh, Quản trị dữ liệu."
+
+  - id: vn-nd-331-2026
+    number: "331/2026/NĐ-CP"
+    title: "Nghị định về bảo vệ an ninh mạng đối với hệ thống thông tin"
+    doc_type: decree
+    issuer: "Chính phủ"
+    issued_date: "2026-08-19"
+    public_source: "Cổng thông tin điện tử Chính phủ (bản ký số công khai)"
+    primary_layer: technical_infrastructure
+    cross_cutting_layers: []
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/331_2026_nd-cp_19082026-signed.signed.pdf"
+    sha256: "39a85c6934bd52bdd2693ba9c99ee136112a0052f2d1c90435562b7166b09569"
+    page_count: 44
+    text_extractable: false
+    relations:
+      - type: details
+        target_id: vn-luat-116-2025
+        note: "Quy định chi tiết bảo vệ an ninh mạng đối với hệ thống thông tin theo Luật An ninh mạng 116/2025/QH15."
+    public_keyword_exception: null
+    summary: "Nghị định quy định chi tiết bảo vệ an ninh mạng đối với hệ thống thông tin (44 trang, bản PDF scan đã ký số)."
+
+  - id: vn-nd-343-2026
+    number: "343/2026/NĐ-CP"
+    title: "Nghị định hướng dẫn Luật An ninh mạng và phân công bảo vệ an ninh mạng (BTL 86 / BQP)"
+    doc_type: decree
+    issuer: "Chính phủ"
+    issued_date: "2026-09-03"
+    public_source: "Cổng thông tin điện tử Chính phủ (bản ký số công khai)"
+    primary_layer: technical_infrastructure
+    cross_cutting_layers:
+      - security_regulations
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/343_2026_nd-cp_03092026-signed.signed.pdf"
+    sha256: "29b4d31552bd98bbbfb4535c9e7b18dd120b5ee28806d7b9286178b5f17820e0"
+    page_count: 29
+    text_extractable: false
+    relations:
+      - type: guides
+        target_id: vn-luat-116-2025
+        note: "Hướng dẫn thi hành Luật An ninh mạng 116/2025/QH15 và phân công trách nhiệm bảo vệ ANM (BTL 86 / BQP)."
+    public_keyword_exception: null
+    summary: "Nghị định hướng dẫn Luật An ninh mạng và phân công bảo vệ an ninh mạng đối với BTL 86 / Bộ Quốc phòng (29 trang, bản PDF scan đã ký số)."
+
+  - id: vn-tt-81-2025-bqp
+    number: "81/2025/TT-BQP"
+    title: "Thông tư quy định quản lý, cung cấp, sử dụng ứng dụng, dịch vụ và thông tin trên mạng Internet trong Bộ Quốc phòng"
+    doc_type: circular
+    issuer: "Bộ Quốc phòng"
+    issued_date: "2025"
+    public_source: "Cổng thông tin điện tử Bộ Quốc phòng / Công báo (bản công khai)"
+    primary_layer: technical_infrastructure
+    cross_cutting_layers:
+      - security_regulations
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/TT81.2025BQP.pdf"
+    sha256: "9a21a7684205b590786fcc8f9e54e674f8b962935db91b33aacc1488c908e0a5"
+    page_count: 11
+    text_extractable: true
+    relations: []
+    public_keyword_exception: null
+    summary: "Thông tư công khai của Bộ Quốc phòng về quản lý, cung cấp, sử dụng ứng dụng, dịch vụ và thông tin trên mạng Internet trong BQP (11 trang, trích xuất được text)."
+
+  - id: vn-luat-60-2024
+    number: "60/2024/QH15"
+    title: "Luật Dữ liệu"
+    doc_type: law
+    issuer: "Quốc hội"
+    issued_date: "2024-11-30"
+    public_source: "Công báo số 1523 + 1524 ngày 29-12-2024"
+    primary_layer: data_governance
+    cross_cutting_layers: []
+    status: amended
+    canonical: true
+    file_path: "corpus/raw/luat60.pdf"
+    sha256: "d77fc7c76798697a4ee95c2e72d2c942d473f3a32947d752e51de398237af446"
+    page_count: 23
+    text_extractable: true
+    relations: []
+    public_keyword_exception: null
+    summary: "Luật Dữ liệu công khai (23 trang, trích xuất được text); đã được sửa đổi một phần bởi Luật An ninh mạng 116/2025/QH15."
+
+  - id: vn-luat-91-2025
+    number: "91/2025/QH15"
+    title: "Luật Bảo vệ dữ liệu cá nhân"
+    doc_type: law
+    issuer: "Quốc hội"
+    issued_date: "2025"
+    public_source: "Cổng thông tin điện tử Quốc hội (bản ký số công khai)"
+    primary_layer: data_governance
+    cross_cutting_layers:
+      - security_regulations
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/91qh.signed.pdf"
+    sha256: "c3b87f994cedcedb69d38c590dcca2bb7700aab65e518a2a3a5ffbf22048b9ee"
+    page_count: 23
+    text_extractable: false
+    relations: []
+    public_keyword_exception: null
+    summary: "Luật Bảo vệ dữ liệu cá nhân công khai (23 trang, bản PDF scan đã ký số)."
+
+  - id: vn-nd-356-2025
+    number: "356/2025/NĐ-CP"
+    title: "Nghị định quy định chi tiết một số điều của Luật Bảo vệ dữ liệu cá nhân"
+    doc_type: decree
+    issuer: "Chính phủ"
+    issued_date: "2025"
+    public_source: "Cổng thông tin điện tử Chính phủ (bản ký số công khai)"
+    primary_layer: data_governance
+    cross_cutting_layers: []
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/356-nd.signed.pdf"
+    sha256: "5b36a060c22db1df6c32b8c66da63b0c36571a1f7fa01765e719baac215b6c12"
+    page_count: 71
+    text_extractable: false
+    relations:
+      - type: details
+        target_id: vn-luat-91-2025
+        note: "Quy định chi tiết một số điều của Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15."
+    public_keyword_exception: null
+    summary: "Nghị định quy định chi tiết một số điều của Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (71 trang, bản PDF scan đã ký số)."
+
+  - id: vn-tt-230-2026-bqp
+    number: "230/2026/TT-BQP"
+    title: "Thông tư quy định bảo vệ dữ liệu cá nhân trong Bộ Quốc phòng"
+    doc_type: circular
+    issuer: "Bộ Quốc phòng"
+    issued_date: "2026"
+    public_source: "Cổng thông tin điện tử Bộ Quốc phòng / Công báo (bản công khai)"
+    primary_layer: data_governance
+    cross_cutting_layers:
+      - security_regulations
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/TT230.2026BQP.pdf"
+    sha256: "fabdfc05a27f735f4f7d656080360c20b2378698234361f33e9aa8a0f0072f42"
+    page_count: 20
+    text_extractable: false
+    relations:
+      - type: details
+        target_id: vn-luat-91-2025
+        note: "Quy định chi tiết bảo vệ dữ liệu cá nhân trong phạm vi Bộ Quốc phòng."
+      - type: details
+        target_id: vn-nd-356-2025
+        note: "Cụ thể hóa Nghị định 356/2025/NĐ-CP trong lĩnh vực quốc phòng."
+    public_keyword_exception: null
+    summary: "Thông tư công khai của Bộ Quốc phòng quy định đặc thù bảo vệ dữ liệu cá nhân trong BQP (20 trang, bản PDF scan)."
+
+  - id: vn-tt-185-2026-bqp
+    number: "185/2026/TT-BQP"
+    title: "Thông tư hướng dẫn triển khai hoạt động thử nghiệm có kiểm soát sử dụng dữ liệu thuộc lĩnh vực quốc phòng"
+    doc_type: circular
+    issuer: "Bộ Quốc phòng"
+    issued_date: "2026-11-07"
+    public_source: "Cổng thông tin điện tử Bộ Quốc phòng / Công báo (bản công khai)"
+    primary_layer: data_governance
+    cross_cutting_layers:
+      - technical_infrastructure
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/TT185.2026BQP.pdf"
+    sha256: "9d507f72b0e5323ce369828557187a2d891884e4da28c7039aa7a295addab764"
+    page_count: 18
+    text_extractable: true
+    relations:
+      - type: guides
+        target_id: vn-luat-60-2024
+        note: "Hướng dẫn thử nghiệm có kiểm soát sử dụng dữ liệu theo Luật Dữ liệu 60/2024/QH15 (đã sửa đổi bởi Luật 116/2025/QH15)."
+      - type: guides
+        target_id: vn-luat-91-2025
+        note: "Tuân thủ quy định bảo vệ dữ liệu cá nhân khi thử nghiệm dữ liệu lĩnh vực quốc phòng."
+    public_keyword_exception: null
+    summary: "Thông tư hướng dẫn triển khai hoạt động thử nghiệm có kiểm soát sử dụng dữ liệu thuộc lĩnh vực quốc phòng (18 trang, trích xuất được text)."
+
+  - id: vn-luat-117-2025
+    number: "117/2025/QH15"
+    title: "Luật Bảo vệ bí mật nhà nước"
+    doc_type: law
+    issuer: "Quốc hội"
+    issued_date: "2025-12-10"
+    public_source: "Cổng thông tin điện tử Quốc hội / Công báo nước CHXHCN Việt Nam (bản công khai)"
+    primary_layer: security_regulations
+    cross_cutting_layers:
+      - data_governance
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/luat117-2025.pdf"
+    sha256: "81997f4306479690263f9cc21d6f6a9736d45615bc208c7d01e81b19cf1331cc"
+    page_count: 21
+    text_extractable: false
+    relations: []
+    public_keyword_exception:
+      approved: true
+      reason: "Văn bản luật công khai; có nhắc đến thuật ngữ phân loại độ mật trong ngữ cảnh định nghĩa pháp lý."
+      keywords:
+        - "Tuyệt mật"
+        - "Tối mật"
+        - "Mật"
+    summary: "Luật Bảo vệ bí mật nhà nước công khai (21 trang, bản PDF scan); trụ cột pháp lý tầng Quy định an ninh, có ngoại lệ từ khóa công khai đã duyệt."
+
+  - id: vn-nd-63-2026
+    number: "63/2026/NĐ-CP"
+    title: "Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ bí mật nhà nước"
+    doc_type: decree
+    issuer: "Chính phủ"
+    issued_date: "2026-02-28"
+    public_source: "Cổng thông tin điện tử Chính phủ (bản công khai)"
+    primary_layer: security_regulations
+    cross_cutting_layers:
+      - technical_infrastructure
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/63-ndcp2026.pdf"
+    sha256: "84d9a9290c2f13c610d58e8257ba997702812816f8ef111f2c526399c8ef9b91"
+    page_count: 15
+    text_extractable: false
+    relations:
+      - type: details
+        target_id: vn-luat-117-2025
+        note: "Quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ bí mật nhà nước 117/2025/QH15."
+    public_keyword_exception:
+      approved: true
+      reason: "Nghị định công khai; có nhắc đến thuật ngữ độ mật để hướng dẫn thi hành pháp luật."
+      keywords:
+        - "Tuyệt mật"
+        - "Tối mật"
+        - "Mật"
+    summary: "Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ bí mật nhà nước 117/2025/QH15 (15 trang, bản PDF scan)."
+
+  - id: vn-tt-115-2026-bqp
+    number: "115/2026/TT-BQP"
+    title: "Thông tư quy định về công tác bảo vệ bí mật nhà nước trong Bộ Quốc phòng"
+    doc_type: circular
+    issuer: "Bộ Quốc phòng"
+    issued_date: "2026-06-06"
+    public_source: "Cổng thông tin điện tử Bộ Quốc phòng / Công báo (bản công khai)"
+    primary_layer: security_regulations
+    cross_cutting_layers: []
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/TT115.2026BQP.pdf"
+    sha256: "6710eda3a68d4473d71ca38fd34a4b3838e4e2a8ee931f30a8482f22fcf53a4d"
+    page_count: 40
+    text_extractable: true
+    relations:
+      - type: details
+        target_id: vn-luat-117-2025
+        note: "Quy định chi tiết công tác bảo vệ bí mật nhà nước trong Bộ Quốc phòng theo Luật 117/2025/QH15 và Nghị định 63/2026/NĐ-CP."
+    public_keyword_exception:
+      approved: true
+      reason: "Thông tư công khai; có nhắc đến thuật ngữ độ mật trong ngữ cảnh quy định quản lý hành chính."
+      keywords:
+        - "Tuyệt mật"
+        - "Tối mật"
+        - "Mật"
+    summary: "Thông tư quy định về công tác bảo vệ bí mật nhà nước trong Bộ Quốc phòng (40 trang, trích xuất được text)."
+
+  - id: vn-nd-330-2026
+    number: "330/2026/NĐ-CP"
+    title: "Nghị định quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân"
+    doc_type: decree
+    issuer: "Chính phủ"
+    issued_date: "2026-08-19"
+    public_source: "Cổng thông tin điện tử Chính phủ (bản ký số công khai)"
+    primary_layer: security_regulations
+    cross_cutting_layers:
+      - data_governance
+      - technical_infrastructure
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/330_2026_nd-cp_19082026-signed.signed.pdf"
+    sha256: "68709444fb5b34e6ef8d7a69e7ce8a11aa69334349c37bd10781427c714aa0e6"
+    page_count: 104
+    text_extractable: false
+    relations:
+      - type: guides
+        target_id: vn-luat-116-2025
+        note: "Chế tài xử phạt vi phạm hành chính liên quan đến thi hành Luật An ninh mạng 116/2025/QH15."
+      - type: guides
+        target_id: vn-luat-91-2025
+        note: "Chế tài xử phạt vi phạm hành chính trong lĩnh vực bảo vệ dữ liệu cá nhân theo Luật 91/2025/QH15."
+    public_keyword_exception: null
+    summary: "Nghị định quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân (104 trang, bản PDF scan dung lượng lớn 45.6 MB)."
+
+  - id: vn-qd-2165-2026
+    number: "2165/QĐ-TTg"
+    title: "Quyết định ban hành Danh mục bí mật nhà nước lĩnh vực tài chính"
+    doc_type: decision
+    issuer: "Thủ tướng Chính phủ"
+    issued_date: "2026-11-10"
+    public_source: "Cổng thông tin điện tử Chính phủ (bản ký số công khai)"
+    primary_layer: security_regulations
+    cross_cutting_layers:
+      - data_governance
+    status: effective
+    canonical: true
+    file_path: "corpus/raw/2165_qdttg_10112026-signed-6-.signed.pdf"
+    sha256: "3a851cb8c2d4cf18a50e843b2c885080f8fbc6b3493af2985427cbcefe4569c1"
+    page_count: 5
+    text_extractable: false
+    relations:
+      - type: details
+        target_id: vn-luat-117-2025
+        note: "Ban hành danh mục bí mật nhà nước lĩnh vực tài chính căn cứ Luật Bảo vệ bí mật nhà nước 117/2025/QH15."
+    public_keyword_exception:
+      approved: true
+      reason: "Quyết định công khai về danh mục phân loại (không chứa nội dung mật cụ thể); có thuật ngữ độ mật."
+      keywords:
+        - "Tuyệt mật"
+        - "Tối mật"
+        - "Mật"
+    summary: "Quyết định ban hành Danh mục bí mật nhà nước lĩnh vực tài chính (5 trang, bản PDF scan đã ký số)."
+
+  - id: vn-qd-1308-2026
+    number: "1308/QĐ-TTg"
+    title: "Quyết định phê duyệt Chiến lược dữ liệu quốc gia giai đoạn 2026 - 2030, tầm nhìn đến năm 2045"
+    doc_type: decision
+    issuer: "Thủ tướng Chính phủ"
+    issued_date: "2026-07-18"
+    public_source: "Cổng thông tin điện tử Chính phủ (bản ký số công khai)"
+    primary_layer: data_governance
+    cross_cutting_layers: []
+    status: deferred
+    canonical: false
+    file_path: "corpus/raw/1308_qd-ttg_18072026_3-signed.signed.pdf"
+    sha256: "b850c1f327c8847d1fec52ebbce965568a9742cfd557fcdf8ac094d612cfa4c5"
+    page_count: 21
+    text_extractable: true
+    relations: []
+    public_keyword_exception: null
+    summary: "Chiến lược dữ liệu quốc gia giai đoạn 2026-2030, tầm nhìn 2045 (21 trang, trích xuất được text); tạm hoãn đưa vào bộ quy tắc bắt buộc giai đoạn 1 (deferred)."

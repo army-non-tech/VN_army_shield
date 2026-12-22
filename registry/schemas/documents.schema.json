@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vnarmy-shield.local/schemas/documents.schema.json",
+  "title": "VNArmy Shield Public Documents Registry",
+  "description": "Schema khóa chuẩn danh mục văn bản công khai theo 3 tầng bảo mật quân sự.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "layers",
+    "documents"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/layerDef"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/documentRecord"
+      }
+    }
+  },
+  "$defs": {
+    "layerId": {
+      "type": "string",
+      "enum": [
+        "technical_infrastructure",
+        "data_governance",
+        "security_regulations"
+      ]
+    },
+    "layerDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name_vi",
+        "name_en",
+        "scope"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/layerId"
+        },
+        "name_vi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "documentRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target_id",
+        "note"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "guides",
+            "details",
+            "amends",
+            "supersedes",
+            "overlaps"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "pattern": "^vn-[a-z0-9-]+$"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "publicKeywordException": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "approved",
+        "reason",
+        "keywords"
+      ],
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "documentRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "number",
+        "title",
+        "doc_type",
+        "issuer",
+        "issued_date",
+        "public_source",
+        "primary_layer",
+        "cross_cutting_layers",
+        "status",
+        "canonical",
+        "file_path",
+        "sha256",
+        "page_count",
+        "text_extractable",
+        "relations",
+        "public_keyword_exception",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^vn-[a-z0-9-]+$"
+        },
+        "number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doc_type": {
+          "type": "string",
+          "enum": [
+            "law",
+            "decree",
+            "decision",
+            "circular",
+            "standard"
+          ]
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issued_date": {
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "public_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_layer": {
+          "$ref": "#/$defs/layerId"
+        },
+        "cross_cutting_layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layerId"
+          },
+          "uniqueItems": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "effective",
+            "amended",
+            "superseded",
+            "deferred"
+          ]
+        },
+        "canonical": {
+          "type": "boolean"
+        },
+        "file_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "page_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text_extractable": {
+          "type": "boolean"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/documentRelation"
+          }
+        },
+        "public_keyword_exception": {
+          "$ref": "#/$defs/publicKeywordException"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
