@@ -6,11 +6,18 @@ build-backend = "setuptools.build_meta"
 name = "vnarmy-shield"
 version = "0.1.0"
 description = "Offline-first Military Defense Security repository tools and two-level AI agent shield."
+readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
     "PyYAML>=6.0",
     "jsonschema>=4.18",
 ]
+
+[project.urls]
+Homepage = "https://github.com/giaplx01-ai/VN_army_shield"
+Repository = "https://github.com/giaplx01-ai/VN_army_shield"
+Issues = "https://github.com/giaplx01-ai/VN_army_shield/issues"
 
 [project.optional-dependencies]
 test = [

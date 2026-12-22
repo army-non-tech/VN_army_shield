@@ -1,4 +1,4 @@
-# VNArmy_shield
+# VN_army_shield
 
 Kho lưu trữ văn bản pháp luật công khai về **Bảo mật quân sự** và **Tấm khiên bảo mật đa AI Agent 2 mức**, thiết kế theo nguyên tắc **Offline-First** (hoạt động hoàn toàn cục bộ, không phụ thuộc mạng Internet).
 
@@ -75,3 +75,8 @@ python -m vnarmy_shield audit ./sample-project --na-layer security_regulations -
 - Sổ tay bảo trì, thêm văn bản mới, quy tắc mới & nền tảng Agent mới: [docs/EXTENDING.md](docs/EXTENDING.md)
 - Ma trận độ phủ & quan hệ thứ bậc văn bản: [knowledge/coverage-matrix.md](knowledge/coverage-matrix.md)
 - Sàn chất lượng bắt buộc: [CONSTRAINTS.md](CONSTRAINTS.md)
+
+## 6. Đóng góp & Giấy phép
+
+- Rất hoan nghênh mọi góp ý, bổ sung văn bản pháp luật công khai mới và cải tiến quy tắc Tấm khiên — vui lòng xem [CONTRIBUTING.md](CONTRIBUTING.md) và [SECURITY.md](SECURITY.md) trước khi mở Issue / Pull Request.
+- Kho lưu trữ này được phát hành theo giấy phép **MIT** — xem chi tiết tại [LICENSE](LICENSE).
