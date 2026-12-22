@@ -2,14 +2,17 @@
 
 ## Wave 1 — Nền tảng Hợp đồng Dữ liệu & Kiểm kê 16 PDF (`PASS`)
 - **Commit:** `978a92c`
-- **Kết quả:** 5 JSON Schema Draft 2020-12, `models.py`, `.gitignore`, `CONSTRAINTS.md`, 16/16 PDF công khai tổ chức vào `corpus/raw/` & `corpus/excluded/` kèm `SHA-256`, `registry/documents.yaml` (14 `accepted` + 1 `deferred`) & `registry/curation-decisions.yaml` (16/16 biên bản).
 
 ## Wave 2 — Kho Tri thức 3 Tầng & Bộ Quy tắc SSOT (`PASS`)
-- **Trạng thái:** Hoàn tất & đã qua Verification Gate (`reviewer` Neon Medium: `PASS`, 0 blocker).
+- **Commit:** `2c4c48c`
+
+## Wave 3 — Động cơ Lõi, Trình biên dịch Đa Agent & CLI (`PASS`)
+- **Trạng thái:** Hoàn tất & đã qua Verification Gate (`reviewer` Neon Medium tái kiểm tra: `PASS`, 0 blocker sau khi sửa 2 blocker về đường dẫn adapter và `target_name` khi `audit .`).
 - **Đã hoàn thành:**
-  - `knowledge/layers/01-technical-infrastructure.md`, `02-data-governance.md`, `03-security-regulations.md` (32 mục `KB-L1/L2/L3`, phủ đủ 14/14 văn bản `accepted`, 100% ví dụ giả lập).
-  - `rules/core-shield.yaml` (Mức 1), `rules/audit-checks.yaml` (18 quy tắc Mức 2, 45 regex an toàn), `rules/scoring-policy.yaml` (35/35/30, ngưỡng 8.5/6.0, Red Flag ≤ 3.0, 13 redaction patterns).
-- **Lệnh kiểm chứng gần nhất:** `Draft202012Validator` (0 errors cho cả 3 tệp `rules/*.yaml`) + 45 regex & 13 redaction regex biên dịch sạch (< 50ms, 0 ReDoS) + 14/14 `doc_id` khớp chéo.
+  - `src/vnarmy_shield/registry.py` (kiểm định schema, SHA-256, chống chồng chéo, độ phủ 3 tầng, tra cứu ngoại tuyến, sinh `coverage-matrix.md`).
+  - `src/vnarmy_shield/redaction.py`, `scanner.py`, `scorer.py`, `reporter.py` (động cơ Mức 2: quét read-only, phân loại `unscanned`, điểm 35/35/30 + chuẩn hóa `N/A`, Red Flag ≤ 3.0, ẩn danh hóa trích đoạn nhạy cảm).
+  - `src/vnarmy_shield/compiler.py`, `templates/*.tmpl` (6 nền tảng Agent), `cli.py`, `__main__.py` (`validate`, `build-adapters`, `audit`, `lookup`).
+- **Lệnh kiểm chứng gần nhất:** `python -m vnarmy_shield validate` (0 lỗi), `lookup`, E2E `audit` (clean 10.0 pass; red-flag 3.0 fail + redaction + unscanned), `compile_adapters` + `_validate_adapters` (6/6 pass).
 
 ## Việc kế tiếp
-- **Wave 3:** Cài đặt động cơ lõi `src/vnarmy_shield/` (`registry.py`, `redaction.py`, `scanner.py`, `scorer.py`, `reporter.py`, `compiler.py`, `templates/*`, `cli.py`, `__main__.py`).
+- **Wave 4:** Bộ kiểm thử toàn diện `tests/` (100% dữ liệu giả lập), sinh trọn bộ `adapters/*` + `knowledge/coverage-matrix.md`, và hoàn thiện `README.md`, `docs/ARCHITECTURE.md`, `docs/EXTENDING.md`.

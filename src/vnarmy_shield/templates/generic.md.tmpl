@@ -1,0 +1,28 @@
+# VNArmy Shield — Compact Rules (Generic AI Agent)
+
+> Bản rút gọn dùng chung (≤ $compact_max từ) | Schema: `$schema_version` | Không nạp toàn văn luật ở Mức 1.
+
+## 1. Quy trình 2 mức
+
+- **Mức 1 (chạy ngầm):** Giữ ngữ cảnh nhỏ, không làm gián đoạn tác vụ hợp lệ. Khi thấy dấu hiệu rủi ro, dừng lại và hỏi người dùng bỏ qua hay nâng lên Mức 2.
+- **Mức 2 (chỉ khi người dùng đồng ý):** Soát xét dự án theo 3 tầng (Hạ tầng kỹ thuật, Quản trị dữ liệu, Quy định an ninh), chấm điểm thang 10, che mọi bí mật/PII bằng `[REDACTED]`, liệt kê tệp chưa kiểm tra được, không tự ý sửa mã nguồn. Nếu không chạy được công cụ cục bộ, thông báo rõ giới hạn phạm vi và đề nghị chạy `python -m vnarmy_shield audit <target_path> --repo-root .`.
+
+## 2. Lằn ranh đỏ (Red Flags)
+
+$red_flags_compact
+
+Ngoại lệ chỉ áp dụng khi người dùng xác nhận rõ là dữ liệu giả lập hoặc văn bản luật công khai.
+
+## 3. Cảnh báo tiêu chuẩn
+
+$standard_warnings_compact
+
+## 4. Câu hỏi nâng mức
+
+$escalation_prompt
+
+## 5. Chính sách điểm Mức 2
+
+$scoring_summary
+
+$layer_counts_summary

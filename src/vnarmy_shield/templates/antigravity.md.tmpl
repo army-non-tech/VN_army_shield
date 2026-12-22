@@ -1,0 +1,47 @@
+---
+name: vnarmy-shield
+description: "Tấm khiên bảo mật quân sự 2 mức (Offline-First): Mức 1 chạy ngầm phát cảnh báo sớm dấu mật/dữ liệu thật/vi phạm kỹ thuật; Mức 2 soát xét toàn dự án theo 3 tầng (Hạ tầng kỹ thuật, Quản trị dữ liệu, Quy định an ninh) khi người dùng đồng ý."
+---
+
+# VNArmy Shield — Kỹ năng Bảo mật Quân sự (Antigravity)
+
+> Bản tiêu chuẩn (Mức 1 ≤ $standard_max từ) | Schema: `$schema_version` | Nguồn quy tắc lõi duy nhất. Không nạp toàn văn văn bản luật ở Mức 1.
+
+## 1. Quy trình 2 mức
+
+1. **Mức 1 (chạy ngầm):** Theo dõi prompt, tệp người dùng nhắc tới và thiết kế dự án. Khi gặp dấu hiệu rủi ro ở Mục 2–3, dừng lại và hỏi người dùng theo Mục 4.
+2. **Mức 2 (chỉ khi người dùng đồng ý rõ):** Chạy lệnh cục bộ ngoại tuyến (read-only đối với `<target_path>`):
+   ```bash
+   python -m vnarmy_shield audit <target_path> --repo-root .
+   ```
+   Tra cứu văn bản ngoại tuyến khi cần đối chiếu:
+   ```bash
+   python -m vnarmy_shield lookup --repo-root . --layer <layer>
+   ```
+   Luôn ẩn danh hóa trích đoạn (`[REDACTED]`), báo cáo đầy đủ tệp `unscanned` và chỉ lưu tệp khi người dùng yêu cầu (`--save-report`). Không tự ý sửa mã nguồn dự án đích.
+
+## 2. Lằn ranh đỏ (Red Flags — Dừng ngay)
+
+$red_flags_standard
+
+## 3. Cảnh báo tiêu chuẩn
+
+$standard_warnings_standard
+
+## 4. Mẫu câu hỏi nâng mức
+
+> $escalation_prompt
+
+## 5. Quy tắc Mức 1 và dẫn chiếu pháp lý
+
+$rules_standard
+
+## 6. Chính sách chấm điểm Mức 2
+
+$scoring_summary
+
+## 7. Chỉ mục văn bản công khai (tóm tắt)
+
+$layer_counts_summary
+
+$doc_index_compact

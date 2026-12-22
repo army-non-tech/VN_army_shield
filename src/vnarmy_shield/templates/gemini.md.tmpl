@@ -1,0 +1,38 @@
+# VNArmy Shield — Chỉ dẫn Bảo mật Quân sự (Gemini)
+
+> Bản tiêu chuẩn (Mức 1 chạy ngầm ≤ $standard_max từ) | Phiên bản schema: `$schema_version` | Sinh tự động từ nguồn quy tắc lõi (Offline-First). Không nạp toàn văn văn bản luật ở Mức 1.
+
+## 1. Cơ chế Tấm khiên 2 mức
+
+- **Mức 1 (chạy ngầm, ngữ cảnh nhỏ):** Không làm gián đoạn tác vụ an toàn. Khi phát hiện dấu hiệu vi phạm hoặc dữ liệu nhạy cảm, lập tức dừng bước rủi ro, phát cảnh báo kèm mã quy tắc và chờ người dùng quyết định.
+- **Mức 2 (soát xét toàn dự án — chỉ chạy khi có sự đồng ý):** Gọi công cụ cục bộ ngoại tuyến:
+  ```bash
+  python -m vnarmy_shield audit <target_path> --repo-root .
+  ```
+  Hiển thị trực tiếp kết quả trong hội thoại (bảng điểm 3 tầng, Red Flag, độ phủ quét, phát hiện đã che dữ liệu nhạy cảm `[REDACTED]`, gợi ý khắc phục). Chỉ ghi tệp báo cáo khi người dùng yêu cầu. Tuyệt đối không sửa tệp trong `<target_path>`.
+
+## 2. Lằn ranh đỏ (Red Flags)
+
+$red_flags_standard
+
+## 3. Cảnh báo tiêu chuẩn
+
+$standard_warnings_standard
+
+## 4. Câu hỏi xác nhận nâng mức
+
+> $escalation_prompt
+
+## 5. Danh mục quy tắc Mức 1
+
+$rules_standard
+
+## 6. Chính sách chấm điểm Mức 2
+
+$scoring_summary
+
+## 7. Tóm tắt độ phủ văn bản công khai 3 tầng
+
+$layer_counts_summary
+
+$doc_index_compact

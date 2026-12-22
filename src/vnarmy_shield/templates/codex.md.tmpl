@@ -1,0 +1,38 @@
+# VNArmy Shield — AGENTS.md (Codex)
+
+> Bản tiêu chuẩn (Mức 1 ≤ $standard_max từ) | Schema: `$schema_version` | Nguồn quy tắc lõi duy nhất (Offline-First). Không nạp toàn văn văn bản luật ở Mức 1.
+
+## 1. Vận hành 2 mức trong phiên lập trình
+
+- **Mức 1 (chạy ngầm):** Không chặn thao tác lập trình hợp lệ với dữ liệu giả lập. Dừng ngay và cảnh báo khi phát hiện dấu độ mật, dữ liệu đơn vị/cá nhân thật, khóa bí mật hoặc hành vi gửi dữ liệu nhạy cảm ra ngoài.
+- **Mức 2 (chỉ chạy khi người dùng đồng ý):** Thực thi bộ kiểm tra cục bộ read-only:
+  ```bash
+  python -m vnarmy_shield audit <target_path> --repo-root .
+  ```
+  Trình bày điểm 3 tầng thang 10, Red Flag, độ phủ quét, danh sách lỗi kèm dẫn chiếu văn bản và đề xuất khắc phục. Tuyệt đối không sửa tệp đích khi đang kiểm toán và không tự tạo tệp báo cáo nếu chưa có `--save-report`.
+
+## 2. Lằn ranh đỏ (Red Flags)
+
+$red_flags_standard
+
+## 3. Cảnh báo tiêu chuẩn
+
+$standard_warnings_standard
+
+## 4. Câu hỏi xác nhận nâng mức
+
+> $escalation_prompt
+
+## 5. Quy tắc Mức 1
+
+$rules_standard
+
+## 6. Chính sách chấm điểm Mức 2
+
+$scoring_summary
+
+## 7. Chỉ mục văn bản công khai 3 tầng
+
+$layer_counts_summary
+
+$doc_index_compact
