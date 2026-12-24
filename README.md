@@ -30,7 +30,9 @@ Kết quả sàng lọc 16 tệp PDF công khai qua 4 cổng kiểm soát (`regi
 
 ## 3. Cài đặt & kích hoạt nhanh cho 5 nền tảng AI Agent
 
-Tất cả gói cấu hình Mức 1 được biên dịch tự động vào thư mục `adapters/` (đã kiểm soát giới hạn số từ):
+> **Dùng nhanh cho Chatbot (1 tệp duy nhất — dễ gửi qua Zalo/Facebook):** Tải hoặc copy nội dung tệp **[SKILL.md](SKILL.md)** ở thư mục gốc để dán thẳng vào **Gemini Gems**, **Claude Projects**, **ChatGPT Custom GPT** hoặc cài vào **Antigravity / Codex**.
+
+Tất cả gói cấu hình Mức 1 được biên dịch tự động vào thư mục `adapters/` và tệp gốc `SKILL.md` (đã kiểm soát giới hạn số từ):
 
 | Nền tảng | Biến thể | Tệp adapter | Số từ / Giới hạn | Cách kích hoạt nhanh |
 | --- | --- | --- | :---: | --- |

@@ -7,8 +7,8 @@
 | Tầng | Mã tầng | Tổng (primary) | Hiệu lực (`effective`) | Chính (`canonical`) | Liên tầng (`cross_cutting`) | Đánh giá |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Hạ tầng kỹ thuật | `technical_infrastructure` | 4 | 4 | 4 | 3 | Đạt chuẩn |
-| Quản trị dữ liệu | `data_governance` | 6 | 4 | 5 | 4 | Đạt chuẩn |
-| Quy định an ninh | `security_regulations` | 5 | 5 | 5 | 5 | Đạt chuẩn |
+| Quản trị dữ liệu | `data_governance` | 7 | 4 | 5 | 4 | Đạt chuẩn |
+| Quy định an ninh | `security_regulations` | 7 | 5 | 5 | 6 | Đạt chuẩn |
 
 ## 2. Danh mục văn bản chuẩn (`canonical: true`)
 
@@ -34,6 +34,9 @@
 | `doc_id` | Số hiệu | Tên văn bản | Tầng chính | Trạng thái |
 | --- | --- | --- | --- | --- |
 | `vn-qd-1308-2026` | `1308/QĐ-TTg` | Quyết định phê duyệt Chiến lược dữ liệu quốc gia giai đoạn 2026 - 2030, tầm nhìn đến năm 2045 | `data_governance` | `deferred` |
+| `vn-pdf-qd476ttg` | `476/QĐ-TTg` | Quyết định ban hành Danh mục bí mật nhà nước thuộc lĩnh vực công nghiệp và thương mại | `security_regulations` | `deferred` |
+| `vn-pdf-tt181-2026bqp` | `181/2026/TT-BQP` | Thông tư quy định quản lý nhiệm vụ khoa học, công nghệ và đổi mới sáng tạo trong Bộ Quốc phòng | `security_regulations` | `deferred` |
+| `vn-pdf-tt194-2026bqp` | `194/2026/TT-BQP` | Thông tư quy định quản lý hoạt động thông tin khoa học quân sự trong Bộ Quốc phòng | `data_governance` | `deferred` |
 
 ## 4. Quan hệ thứ bậc giữa các văn bản
 

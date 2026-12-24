@@ -1,0 +1,52 @@
+---
+name: vn-army-shield
+description: "Tấm khiên bảo mật quân sự 2 mức (Offline-First) cho Gemini, Claude, ChatGPT, Antigravity và Codex: Mức 1 chạy ngầm phát cảnh báo sớm dấu độ mật/dữ liệu thật/vi phạm kỹ thuật; Mức 2 soát xét theo 3 tầng (Hạ tầng kỹ thuật, Quản trị dữ liệu, Quy định an ninh) và chấm điểm thang 10 khi người dùng đồng ý."
+---
+
+# VN_army_shield — Tấm khiên Bảo mật Đa Chatbot (`SKILL.md`)
+
+> Gói kỹ năng độc lập 1 tệp (≤ $standard_max từ) | Schema: `$schema_version` | Sinh tự động từ nguồn quy tắc lõi (`VN_army_shield`, giấy phép MIT, 100% văn bản công khai & dữ liệu giả lập).
+
+## Cách cài nhanh cho Chatbot (30 giây)
+
+- **Gemini (Gems / App / Web):** Tạo **Gem mới** → dán toàn bộ nội dung tệp `SKILL.md` này vào ô **Hướng dẫn (Instructions)** (hoặc tải tệp lên làm tài liệu kiến thức của Gem).
+- **Claude (Projects / Claude Code):** Tải `SKILL.md` vào **Project Instructions** hoặc thư mục skill.
+- **ChatGPT (Custom GPT):** Tải `SKILL.md` vào phần **Instructions / Knowledge**.
+- **Antigravity / Gemini CLI / Codex:** Đặt `SKILL.md` vào thư mục skills hoặc gốc dự án để nạp theo ngữ cảnh.
+
+## 1. Quy trình hoạt động 2 mức
+
+1. **Mức 1 (chạy ngầm, ngữ cảnh nhỏ):** Không làm gián đoạn tác vụ an toàn. Khi phát hiện dấu hiệu rủi ro ở Mục 2–3 trong prompt, tệp tải lên hoặc thiết kế, lập tức dừng bước rủi ro, phát cảnh báo kèm mã quy tắc và hỏi người dùng theo Mục 4. **Tuyệt đối không tự ý quét toàn dự án.**
+2. **Mức 2 (chỉ chạy khi người dùng đồng ý rõ):**
+   - **Trên Chatbot Web/App (Gemini Gems, ChatGPT, Claude Web — không có terminal cục bộ):** Thông báo rõ chế độ *suy giảm an toàn* (chỉ rà soát được phần mã/tài liệu người dùng cung cấp trong hội thoại), chấm điểm thang 10 theo Mục 6, trích dẫn văn bản công khai ở Mục 7, che mọi giá trị nhạy cảm bằng `[REDACTED]` và khuyến nghị chuyển sang dữ liệu giả lập hoặc chạy kiểm tra ngoại tuyến trên máy cá nhân.
+   - **Trên Agent có Terminal cục bộ (Antigravity, Gemini CLI, Claude Code, Codex):** Chạy lệnh chỉ đọc ngoại tuyến:
+     ```bash
+     python -m vnarmy_shield audit <target_path> --repo-root .
+     ```
+     Chỉ lưu báo cáo ra đĩa khi người dùng yêu cầu (`--save-report`); không tự ý sửa mã nguồn dự án đích.
+
+## 2. Lằn ranh đỏ (Red Flags — Dừng ngay)
+
+$red_flags_standard
+
+## 3. Cảnh báo tiêu chuẩn
+
+$standard_warnings_standard
+
+## 4. Mẫu câu hỏi xác nhận nâng mức
+
+> $escalation_prompt
+
+## 5. Danh mục quy tắc Mức 1 và căn cứ pháp lý
+
+$rules_standard
+
+## 6. Chính sách chấm điểm Mức 2
+
+$scoring_summary
+
+## 7. Độ phủ văn bản công khai 3 tầng
+
+$layer_counts_summary
+
+$doc_index_compact

@@ -9,8 +9,8 @@ Mọi hành vi của công cụ và gói adapter đều bắt nguồn từ dữ 
 | Lớp | Thành phần chính | Trách nhiệm |
 | --- | --- | --- |
 | **Lớp 1 — Nguồn chân lý duy nhất (SSOT)** | `registry/documents.yaml`, `registry/curation-decisions.yaml`, `registry/schemas/*.schema.json`, `rules/core-shield.yaml`, `rules/audit-checks.yaml`, `rules/scoring-policy.yaml`, `corpus/raw/` | Lưu trữ danh mục văn bản chuẩn, quyết định sàng lọc 4 cổng, hợp đồng lược đồ, quy tắc Mức 1/Mức 2 và chính sách chấm điểm/che dữ liệu. |
-| **Lớp 2 — Core Engine (`src/vnarmy_shield/`)** | `models.py`, `registry.py`, `compiler.py`, `scanner.py`, `scorer.py`, `redaction.py`, `reporter.py`, `cli.py` | Xác thực toàn vẹn kho (SHA-256, schema, tham chiếu chéo), biên dịch adapter Mức 1, quét dự án chỉ đọc, chấm điểm thang 10, che dữ liệu nhạy cảm và kết xuất báo cáo. |
-| **Lớp 3 — Generated Adapters & Matrix** | `adapters/*` (6 tệp), `knowledge/coverage-matrix.md` | Gói cấu hình Mức 1 gọn nhẹ cho từng AI Agent và ma trận độ phủ sinh tự động từ `registry/documents.yaml`. Không chỉnh sửa tay. |
+| **Lớp 2 — Core Engine (`src/vnarmy_shield/`)** | `models.py`, `registry.py`, `corpus_sync.py`, `compiler.py`, `scanner.py`, `scorer.py`, `redaction.py`, `reporter.py`, `cli.py` | Xác thực toàn vẹn kho (SHA-256, schema, tham chiếu chéo), đồng bộ PDF mới cục bộ (`sync-corpus` / `cap_nhat_van_ban.bat`), biên dịch adapter Mức 1, quét dự án chỉ đọc, chấm điểm thang 10, che dữ liệu nhạy cảm và kết xuất báo cáo. |
+| **Lớp 3 — Generated Adapters & Matrix** | `adapters/*` (6 tệp), `SKILL.md` (bản 1-file đa Chatbot), `knowledge/coverage-matrix.md`, `corpus/raw/DANH_MUC_VAN_BAN.md` | Gói cấu hình Mức 1 gọn nhẹ cho từng AI Agent/Chatbot, ma trận độ phủ và bảng danh mục sắp xếp theo ngày ban hành sinh tự động từ `registry/documents.yaml`. Không chỉnh sửa tay. |
 | **Lớp 4 — On-demand Audit (Mức 2)** | CLI `vnarmy_shield audit` → `AuditReport` (Markdown / JSON) | Chỉ chạy khi người dùng chủ động yêu cầu hoặc đồng ý nâng cấp từ Mức 1; xuất kết quả kèm trích dẫn pháp lý và hướng khắc phục. |
 
 ## 2. Sơ đồ luồng dữ liệu 1 chiều
@@ -34,7 +34,7 @@ flowchart LR
     end
 
     subgraph L3["Lớp 3: Đầu ra sinh tự động"]
-        ADAPT["adapters/* (6 tệp Mức 1)"]
+        ADAPT["adapters/* (6 tệp) + SKILL.md"]
         MATRIX["knowledge/coverage-matrix.md"]
     end
 

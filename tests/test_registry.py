@@ -134,3 +134,26 @@ def test_render_coverage_matrix_reports_gap_when_layer_uncovered(
     md = render_coverage_matrix(tmp_path)
     assert "Thiếu văn bản chuẩn" in md
     assert "data_governance" in md
+
+
+def test_sync_raw_corpus_registers_new_pdf_and_sorts_catalog(
+    repo_root: Path, tmp_path: Path
+) -> None:
+    from vnarmy_shield.corpus_sync import sync_raw_corpus
+
+    _copy_minimal_registry(repo_root, tmp_path)
+    raw_dir = tmp_path / "corpus" / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    (raw_dir / "mau_01052026_test.pdf").write_bytes(b"%PDF-1.4 synthetic test pdf")
+
+    result = sync_raw_corpus(tmp_path)
+    assert len(result.added_docs) == 1
+    assert result.catalog_path.is_file()
+    catalog_text = result.catalog_path.read_text(encoding="utf-8")
+    assert "| STT | Số/Ký hiệu | Ngày ban hành | Trích yếu |" in catalog_text
+    assert "| 1 |" in catalog_text
+    assert "01/05/2026" in catalog_text
+
+    # Registry must still pass full schema + relation validation after auto-registration.
+    errors = validate_repository(tmp_path, check_sha256=False, check_adapters=False)
+    assert errors == [], f"Validation failed after sync_raw_corpus: {errors}"

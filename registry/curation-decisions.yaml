@@ -1,227 +1,279 @@
-schema_version: "1.0"
-review_date: "2026-12-22"
-
+schema_version: '1.0'
+review_date: '2026-12-24'
 decisions:
-  - source_filename: "luat116-2025.pdf"
-    stored_path: "corpus/raw/luat116-2025.pdf"
-    doc_id: vn-luat-116-2025
-    sha256: "eded93a3e2820913c6d0801a24977b4588d65c7da1838a952e43faed9af78b08"
-    decision: accepted
-    primary_layer: technical_infrastructure
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Văn bản luật nền tảng công khai về an ninh mạng; bổ sung/sửa đổi một phần Luật Dữ liệu 60/2024/QH15, bao phủ trọng tâm tầng Hạ tầng kỹ thuật và liên tầng."
-    security_exception_note: null
-
-  - source_filename: "331_2026_nd-cp_19082026-signed.signed.pdf"
-    stored_path: "corpus/raw/331_2026_nd-cp_19082026-signed.signed.pdf"
-    doc_id: vn-nd-331-2026
-    sha256: "39a85c6934bd52bdd2693ba9c99ee136112a0052f2d1c90435562b7166b09569"
-    decision: accepted
-    primary_layer: technical_infrastructure
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Nghị định công khai quy định chi tiết bảo vệ an ninh mạng đối với hệ thống thông tin theo chuỗi thứ bậc Luật 116/2025/QH15."
-    security_exception_note: null
-
-  - source_filename: "343_2026_nd-cp_03092026-signed.signed.pdf"
-    stored_path: "corpus/raw/343_2026_nd-cp_03092026-signed.signed.pdf"
-    doc_id: vn-nd-343-2026
-    sha256: "29b4d31552bd98bbbfb4535c9e7b18dd120b5ee28806d7b9286178b5f17820e0"
-    decision: accepted
-    primary_layer: technical_infrastructure
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Nghị định công khai hướng dẫn Luật An ninh mạng và phân công bảo vệ ANM (BTL 86 / BQP); bổ sung giá trị phân công trách nhiệm riêng biệt."
-    security_exception_note: null
-
-  - source_filename: "TT81.2025BQP.pdf"
-    stored_path: "corpus/raw/TT81.2025BQP.pdf"
-    doc_id: vn-tt-81-2025-bqp
-    sha256: "9a21a7684205b590786fcc8f9e54e674f8b962935db91b33aacc1488c908e0a5"
-    decision: accepted
-    primary_layer: technical_infrastructure
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Thông tư công khai của Bộ Quốc phòng về quản lý, cung cấp, sử dụng ứng dụng, dịch vụ và thông tin trên mạng Internet trong BQP."
-    security_exception_note: null
-
-  - source_filename: "luat60.pdf"
-    stored_path: "corpus/raw/luat60.pdf"
-    doc_id: vn-luat-60-2024
-    sha256: "d77fc7c76798697a4ee95c2e72d2c942d473f3a32947d752e51de398237af446"
-    decision: accepted
-    primary_layer: data_governance
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Luật Dữ liệu nền tảng công khai (Công báo); gắn trạng thái amended do sửa đổi một phần bởi Luật 116/2025/QH15."
-    security_exception_note: null
-
-  - source_filename: "91qh.signed.pdf"
-    stored_path: "corpus/raw/91qh.signed.pdf"
-    doc_id: vn-luat-91-2025
-    sha256: "c3b87f994cedcedb69d38c590dcca2bb7700aab65e518a2a3a5ffbf22048b9ee"
-    decision: accepted
-    primary_layer: data_governance
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Luật Bảo vệ dữ liệu cá nhân công khai; văn bản gốc của tầng Quản trị dữ liệu liên quan đến DLCN."
-    security_exception_note: null
-
-  - source_filename: "356-nd.signed.pdf"
-    stored_path: "corpus/raw/356-nd.signed.pdf"
-    doc_id: vn-nd-356-2025
-    sha256: "5b36a060c22db1df6c32b8c66da63b0c36571a1f7fa01765e719baac215b6c12"
-    decision: accepted
-    primary_layer: data_governance
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Nghị định công khai quy định chi tiết một số điều của Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15."
-    security_exception_note: null
-
-  - source_filename: "TT230.2026BQP.pdf"
-    stored_path: "corpus/raw/TT230.2026BQP.pdf"
-    doc_id: vn-tt-230-2026-bqp
-    sha256: "fabdfc05a27f735f4f7d656080360c20b2378698234361f33e9aa8a0f0072f42"
-    decision: accepted
-    primary_layer: data_governance
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Thông tư công khai của Bộ Quốc phòng quy định đặc thù bảo vệ dữ liệu cá nhân trong BQP."
-    security_exception_note: null
-
-  - source_filename: "TT185.2026BQP.pdf"
-    stored_path: "corpus/raw/TT185.2026BQP.pdf"
-    doc_id: vn-tt-185-2026-bqp
-    sha256: "9d507f72b0e5323ce369828557187a2d891884e4da28c7039aa7a295addab764"
-    decision: accepted
-    primary_layer: data_governance
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Thông tư công khai hướng dẫn triển khai hoạt động thử nghiệm có kiểm soát sử dụng dữ liệu thuộc lĩnh vực quốc phòng."
-    security_exception_note: null
-
-  - source_filename: "luat117-2025.pdf"
-    stored_path: "corpus/raw/luat117-2025.pdf"
-    doc_id: vn-luat-117-2025
-    sha256: "81997f4306479690263f9cc21d6f6a9736d45615bc208c7d01e81b19cf1331cc"
-    decision: accepted
-    primary_layer: security_regulations
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Luật Bảo vệ bí mật nhà nước công khai; trụ cột pháp lý của tầng Quy định an ninh."
-    security_exception_note: "Đã phê duyệt ngoại lệ từ khóa công khai: văn bản luật có nhắc thuật ngữ Tuyệt mật/Tối mật/Mật trong ngữ cảnh định nghĩa pháp lý."
-
-  - source_filename: "63-ndcp2026.pdf"
-    stored_path: "corpus/raw/63-ndcp2026.pdf"
-    doc_id: vn-nd-63-2026
-    sha256: "84d9a9290c2f13c610d58e8257ba997702812816f8ef111f2c526399c8ef9b91"
-    decision: accepted
-    primary_layer: security_regulations
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Nghị định công khai quy định chi tiết và biện pháp thi hành Luật Bảo vệ bí mật nhà nước 117/2025/QH15."
-    security_exception_note: "Đã phê duyệt ngoại lệ từ khóa công khai: nghị định có nhắc thuật ngữ Tuyệt mật/Tối mật/Mật để hướng dẫn thi hành pháp luật."
-
-  - source_filename: "TT115.2026BQP.pdf"
-    stored_path: "corpus/raw/TT115.2026BQP.pdf"
-    doc_id: vn-tt-115-2026-bqp
-    sha256: "6710eda3a68d4473d71ca38fd34a4b3838e4e2a8ee931f30a8482f22fcf53a4d"
-    decision: accepted
-    primary_layer: security_regulations
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Thông tư công khai của Bộ Quốc phòng quy định công tác bảo vệ bí mật nhà nước trong BQP."
-    security_exception_note: "Đã phê duyệt ngoại lệ từ khóa công khai: thông tư có nhắc thuật ngữ Tuyệt mật/Tối mật/Mật trong ngữ cảnh quy định quản lý hành chính."
-
-  - source_filename: "330_2026_nd-cp_19082026-signed.signed.pdf"
-    stored_path: "corpus/raw/330_2026_nd-cp_19082026-signed.signed.pdf"
-    doc_id: vn-nd-330-2026
-    sha256: "68709444fb5b34e6ef8d7a69e7ce8a11aa69334349c37bd10781427c714aa0e6"
-    decision: accepted
-    primary_layer: security_regulations
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Nghị định công khai quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân."
-    security_exception_note: null
-
-  - source_filename: "2165_qdttg_10112026-signed-6-.signed.pdf"
-    stored_path: "corpus/raw/2165_qdttg_10112026-signed-6-.signed.pdf"
-    doc_id: vn-qd-2165-2026
-    sha256: "3a851cb8c2d4cf18a50e843b2c885080f8fbc6b3493af2985427cbcefe4569c1"
-    decision: accepted
-    primary_layer: security_regulations
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: true
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Quyết định công khai ban hành Danh mục bí mật nhà nước lĩnh vực tài chính (không chứa nội dung mật)."
-    security_exception_note: "Đã phê duyệt ngoại lệ từ khóa công khai: quyết định danh mục phân loại có nhắc thuật ngữ Tuyệt mật/Tối mật/Mật."
-
-  - source_filename: "1308_qd-ttg_18072026_3-signed.signed.pdf"
-    stored_path: "corpus/raw/1308_qd-ttg_18072026_3-signed.signed.pdf"
-    doc_id: vn-qd-1308-2026
-    sha256: "b850c1f327c8847d1fec52ebbce965568a9742cfd557fcdf8ac094d612cfa4c5"
-    decision: deferred
-    primary_layer: data_governance
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: false
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Chiến lược dữ liệu quốc gia giai đoạn 2026-2030, tầm nhìn 2045 là văn bản định hướng vĩ mô; tạm hoãn đưa vào bộ quy tắc kiểm toán bắt buộc giai đoạn 1 (canonical: false)."
-    security_exception_note: null
-
-  - source_filename: "TT34.2026BQP.pdf"
-    stored_path: "corpus/excluded/TT34.2026BQP.pdf"
-    doc_id: null
-    sha256: "87af9a3a49c4ff67085ba2f8e007370027a814714a6510ce431a7e59ced5d0ff"
-    decision: rejected
-    primary_layer: out_of_scope
-    gates:
-      gate1_public_safe: true
-      gate2_layer_non_overlap: false
-      gate3_metadata_traceable: true
-      gate4_constitution_aligned: true
-    rationale: "Ngoài phạm vi kho lưu trữ Bảo mật quân sự: sửa đổi Điều lệ Công tác bảo vệ môi trường của Quân đội nhân dân Việt Nam, không thuộc 3 tầng bảo mật."
-    security_exception_note: null
+- source_filename: luat116-2025.pdf
+  stored_path: corpus/raw/luat116-2025.pdf
+  doc_id: vn-luat-116-2025
+  sha256: eded93a3e2820913c6d0801a24977b4588d65c7da1838a952e43faed9af78b08
+  decision: accepted
+  primary_layer: technical_infrastructure
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Văn bản luật nền tảng công khai về an ninh mạng; bổ sung/sửa đổi một
+    phần Luật Dữ liệu 60/2024/QH15, bao phủ trọng tâm tầng Hạ tầng kỹ thuật và liên
+    tầng.
+  security_exception_note: null
+- source_filename: 331_2026_nd-cp_19082026-signed.signed.pdf
+  stored_path: corpus/raw/331_2026_nd-cp_19082026-signed.signed.pdf
+  doc_id: vn-nd-331-2026
+  sha256: 39a85c6934bd52bdd2693ba9c99ee136112a0052f2d1c90435562b7166b09569
+  decision: accepted
+  primary_layer: technical_infrastructure
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Nghị định công khai quy định chi tiết bảo vệ an ninh mạng đối với hệ
+    thống thông tin theo chuỗi thứ bậc Luật 116/2025/QH15.
+  security_exception_note: null
+- source_filename: 343_2026_nd-cp_03092026-signed.signed.pdf
+  stored_path: corpus/raw/343_2026_nd-cp_03092026-signed.signed.pdf
+  doc_id: vn-nd-343-2026
+  sha256: 29b4d31552bd98bbbfb4535c9e7b18dd120b5ee28806d7b9286178b5f17820e0
+  decision: accepted
+  primary_layer: technical_infrastructure
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Nghị định công khai hướng dẫn Luật An ninh mạng và phân công bảo vệ ANM
+    (BTL 86 / BQP); bổ sung giá trị phân công trách nhiệm riêng biệt.
+  security_exception_note: null
+- source_filename: TT81.2025BQP.pdf
+  stored_path: corpus/raw/TT81.2025BQP.pdf
+  doc_id: vn-tt-81-2025-bqp
+  sha256: 9a21a7684205b590786fcc8f9e54e674f8b962935db91b33aacc1488c908e0a5
+  decision: accepted
+  primary_layer: technical_infrastructure
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Thông tư công khai của Bộ Quốc phòng về quản lý, cung cấp, sử dụng ứng
+    dụng, dịch vụ và thông tin trên mạng Internet trong BQP.
+  security_exception_note: null
+- source_filename: luat60.pdf
+  stored_path: corpus/raw/luat60.pdf
+  doc_id: vn-luat-60-2024
+  sha256: d77fc7c76798697a4ee95c2e72d2c942d473f3a32947d752e51de398237af446
+  decision: accepted
+  primary_layer: data_governance
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Luật Dữ liệu nền tảng công khai (Công báo); gắn trạng thái amended do
+    sửa đổi một phần bởi Luật 116/2025/QH15.
+  security_exception_note: null
+- source_filename: 91qh.signed.pdf
+  stored_path: corpus/raw/91qh.signed.pdf
+  doc_id: vn-luat-91-2025
+  sha256: c3b87f994cedcedb69d38c590dcca2bb7700aab65e518a2a3a5ffbf22048b9ee
+  decision: accepted
+  primary_layer: data_governance
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Luật Bảo vệ dữ liệu cá nhân công khai; văn bản gốc của tầng Quản trị
+    dữ liệu liên quan đến DLCN.
+  security_exception_note: null
+- source_filename: 356-nd.signed.pdf
+  stored_path: corpus/raw/356-nd.signed.pdf
+  doc_id: vn-nd-356-2025
+  sha256: 5b36a060c22db1df6c32b8c66da63b0c36571a1f7fa01765e719baac215b6c12
+  decision: accepted
+  primary_layer: data_governance
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Nghị định công khai quy định chi tiết một số điều của Luật Bảo vệ dữ
+    liệu cá nhân 91/2025/QH15.
+  security_exception_note: null
+- source_filename: TT230.2026BQP.pdf
+  stored_path: corpus/raw/TT230.2026BQP.pdf
+  doc_id: vn-tt-230-2026-bqp
+  sha256: fabdfc05a27f735f4f7d656080360c20b2378698234361f33e9aa8a0f0072f42
+  decision: accepted
+  primary_layer: data_governance
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Thông tư công khai của Bộ Quốc phòng quy định đặc thù bảo vệ dữ liệu
+    cá nhân trong BQP.
+  security_exception_note: null
+- source_filename: TT185.2026BQP.pdf
+  stored_path: corpus/raw/TT185.2026BQP.pdf
+  doc_id: vn-tt-185-2026-bqp
+  sha256: 9d507f72b0e5323ce369828557187a2d891884e4da28c7039aa7a295addab764
+  decision: accepted
+  primary_layer: data_governance
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Thông tư công khai hướng dẫn triển khai hoạt động thử nghiệm có kiểm
+    soát sử dụng dữ liệu thuộc lĩnh vực quốc phòng.
+  security_exception_note: null
+- source_filename: luat117-2025.pdf
+  stored_path: corpus/raw/luat117-2025.pdf
+  doc_id: vn-luat-117-2025
+  sha256: 81997f4306479690263f9cc21d6f6a9736d45615bc208c7d01e81b19cf1331cc
+  decision: accepted
+  primary_layer: security_regulations
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Luật Bảo vệ bí mật nhà nước công khai; trụ cột pháp lý của tầng Quy định
+    an ninh.
+  security_exception_note: 'Đã phê duyệt ngoại lệ từ khóa công khai: văn bản luật
+    có nhắc thuật ngữ Tuyệt mật/Tối mật/Mật trong ngữ cảnh định nghĩa pháp lý.'
+- source_filename: 63-ndcp2026.pdf
+  stored_path: corpus/raw/63-ndcp2026.pdf
+  doc_id: vn-nd-63-2026
+  sha256: 84d9a9290c2f13c610d58e8257ba997702812816f8ef111f2c526399c8ef9b91
+  decision: accepted
+  primary_layer: security_regulations
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Nghị định công khai quy định chi tiết và biện pháp thi hành Luật Bảo
+    vệ bí mật nhà nước 117/2025/QH15.
+  security_exception_note: 'Đã phê duyệt ngoại lệ từ khóa công khai: nghị định có
+    nhắc thuật ngữ Tuyệt mật/Tối mật/Mật để hướng dẫn thi hành pháp luật.'
+- source_filename: TT115.2026BQP.pdf
+  stored_path: corpus/raw/TT115.2026BQP.pdf
+  doc_id: vn-tt-115-2026-bqp
+  sha256: 6710eda3a68d4473d71ca38fd34a4b3838e4e2a8ee931f30a8482f22fcf53a4d
+  decision: accepted
+  primary_layer: security_regulations
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Thông tư công khai của Bộ Quốc phòng quy định công tác bảo vệ bí mật
+    nhà nước trong BQP.
+  security_exception_note: 'Đã phê duyệt ngoại lệ từ khóa công khai: thông tư có nhắc
+    thuật ngữ Tuyệt mật/Tối mật/Mật trong ngữ cảnh quy định quản lý hành chính.'
+- source_filename: 330_2026_nd-cp_19082026-signed.signed.pdf
+  stored_path: corpus/raw/330_2026_nd-cp_19082026-signed.signed.pdf
+  doc_id: vn-nd-330-2026
+  sha256: 68709444fb5b34e6ef8d7a69e7ce8a11aa69334349c37bd10781427c714aa0e6
+  decision: accepted
+  primary_layer: security_regulations
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Nghị định công khai quy định xử phạt vi phạm hành chính trong lĩnh vực
+    an ninh mạng và bảo vệ dữ liệu cá nhân.
+  security_exception_note: null
+- source_filename: 2165_qdttg_10112026-signed-6-.signed.pdf
+  stored_path: corpus/raw/2165_qdttg_10112026-signed-6-.signed.pdf
+  doc_id: vn-qd-2165-2026
+  sha256: 3a851cb8c2d4cf18a50e843b2c885080f8fbc6b3493af2985427cbcefe4569c1
+  decision: accepted
+  primary_layer: security_regulations
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: true
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: Quyết định công khai ban hành Danh mục bí mật nhà nước lĩnh vực tài chính
+    (không chứa nội dung mật).
+  security_exception_note: 'Đã phê duyệt ngoại lệ từ khóa công khai: quyết định danh
+    mục phân loại có nhắc thuật ngữ Tuyệt mật/Tối mật/Mật.'
+- source_filename: 1308_qd-ttg_18072026_3-signed.signed.pdf
+  stored_path: corpus/raw/1308_qd-ttg_18072026_3-signed.signed.pdf
+  doc_id: vn-qd-1308-2026
+  sha256: b850c1f327c8847d1fec52ebbce965568a9742cfd557fcdf8ac094d612cfa4c5
+  decision: deferred
+  primary_layer: data_governance
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: false
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: 'Chiến lược dữ liệu quốc gia giai đoạn 2026-2030, tầm nhìn 2045 là văn
+    bản định hướng vĩ mô; tạm hoãn đưa vào bộ quy tắc kiểm toán bắt buộc giai đoạn
+    1 (canonical: false).'
+  security_exception_note: null
+- source_filename: TT34.2026BQP.pdf
+  stored_path: corpus/excluded/TT34.2026BQP.pdf
+  doc_id: null
+  sha256: 87af9a3a49c4ff67085ba2f8e007370027a814714a6510ce431a7e59ced5d0ff
+  decision: rejected
+  primary_layer: out_of_scope
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: false
+    gate3_metadata_traceable: true
+    gate4_constitution_aligned: true
+  rationale: 'Ngoài phạm vi kho lưu trữ Bảo mật quân sự: sửa đổi Điều lệ Công tác
+    bảo vệ môi trường của Quân đội nhân dân Việt Nam, không thuộc 3 tầng bảo mật.'
+  security_exception_note: null
+- source_filename: QD476TTg.pdf
+  stored_path: corpus/raw/QD476TTg.pdf
+  doc_id: vn-pdf-qd476ttg
+  sha256: 3517ad1b71c466348b3bae8199da6e5cfaf2ef824d598634459b8415f604ec41
+  decision: deferred
+  primary_layer: security_regulations
+  gates:
+    gate1_public_safe: false
+    gate2_layer_non_overlap: false
+    gate3_metadata_traceable: false
+    gate4_constitution_aligned: false
+  rationale: Tệp PDF mới được nạp tự động bởi sync-corpus; tạm đặt deferred để người
+    dùng kiểm tra nguồn công khai, ngày ban hành, trích yếu và phân tầng trước khi
+    kích hoạt.
+  security_exception_note: 'CẢNH BÁO: phát hiện từ khóa độ mật/nội bộ trong text trích
+    xuất — cần xác minh thủ công.'
+- source_filename: TT181.2026BQP.pdf
+  stored_path: corpus/raw/TT181.2026BQP.pdf
+  doc_id: vn-pdf-tt181-2026bqp
+  sha256: 70906ceddb757d2e945f6d11e4bc339715f73041506c2e86f88798ac66e49a92
+  decision: deferred
+  primary_layer: security_regulations
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: false
+    gate3_metadata_traceable: false
+    gate4_constitution_aligned: false
+  rationale: Tệp PDF mới được nạp tự động bởi sync-corpus; tạm đặt deferred để người
+    dùng kiểm tra nguồn công khai, ngày ban hành, trích yếu và phân tầng trước khi
+    kích hoạt.
+  security_exception_note: null
+- source_filename: TT194.2026BQP.pdf
+  stored_path: corpus/raw/TT194.2026BQP.pdf
+  doc_id: vn-pdf-tt194-2026bqp
+  sha256: 4bd87533da38a7ff0ba5e2566348aa2a42b3f7b4ce2a419578f92405513da0ec
+  decision: deferred
+  primary_layer: data_governance
+  gates:
+    gate1_public_safe: true
+    gate2_layer_non_overlap: false
+    gate3_metadata_traceable: false
+    gate4_constitution_aligned: false
+  rationale: Tệp PDF mới được nạp tự động bởi sync-corpus; tạm đặt deferred để người
+    dùng kiểm tra nguồn công khai, ngày ban hành, trích yếu và phân tầng trước khi
+    kích hoạt.
+  security_exception_note: null

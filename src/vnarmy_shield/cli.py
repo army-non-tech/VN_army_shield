@@ -141,6 +141,45 @@ def _cmd_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sync_corpus(args: argparse.Namespace) -> int:
+    from vnarmy_shield import corpus_sync
+
+    repo_root = Path(args.repo_root)
+    if not repo_root.exists():
+        print(f"[ERROR] Thư mục repo không tồn tại: {repo_root}", file=sys.stderr)
+        return 1
+
+    try:
+        result = corpus_sync.sync_raw_corpus(repo_root)
+    except (FileNotFoundError, ValueError, OSError) as exc:
+        print(f"[ERROR] Không thể đồng bộ corpus/raw: {exc}", file=sys.stderr)
+        return 1
+
+    print(
+        f"[OK] Đã cập nhật danh mục: {result.catalog_path} ({result.total_catalog_items} văn bản)."
+    )
+    if result.added_docs:
+        print(f"[INFO] Phát hiện {len(result.added_docs)} tệp PDF mới (đã đăng ký tạm ở trạng thái deferred):")
+        for item in result.added_docs:
+            print(f"  + {item}")
+    else:
+        print("[INFO] Không có tệp PDF mới trong corpus/raw/.")
+
+    if result.changed_hash_files:
+        print("[WARN] Phát hiện tệp PDF bị thay đổi nội dung (khác SHA-256 trong registry):")
+        for item in result.changed_hash_files:
+            print(f"  ! {item}")
+
+    if result.classified_warnings:
+        print(
+            "[ALERT] CẢNH BÁO BẢO MẬT: Phát hiện từ khóa độ mật / lưu hành nội bộ trong tệp mới:"
+        )
+        for item in result.classified_warnings:
+            print(f"  ! {item} (Vui lòng kiểm tra kỹ trước khi lưu trữ hoặc đẩy lên GitHub!)")
+
+    return 0
+
+
 def _cmd_lookup(args: argparse.Namespace) -> int:
     from vnarmy_shield import registry
 
@@ -222,6 +261,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Chỉ ghi tệp báo cáo khi truyền tham số này.",
     )
     p_audit.set_defaults(func=_cmd_audit)
+
+    p_sync = subparsers.add_parser(
+        "sync-corpus",
+        help="Quét corpus/raw/*.pdf cục bộ, đăng ký PDF mới (deferred) và cập nhật DANH_MUC_VAN_BAN.md.",
+    )
+    p_sync.add_argument("--repo-root", default=".", help="Đường dẫn gốc của repo (mặc định: .).")
+    p_sync.set_defaults(func=_cmd_sync_corpus)
 
     p_lookup = subparsers.add_parser(
         "lookup", help="Tra cứu ngoại tuyến danh mục văn bản theo tầng, trạng thái hoặc từ khóa."

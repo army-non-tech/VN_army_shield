@@ -45,6 +45,12 @@ ADAPTER_TARGETS: tuple[dict[str, str], ...] = (
         "output": "adapters/generic/shield-compact.md",
         "variant": "compact",
     },
+    {
+        "name": "skill",
+        "template": "skill.md.tmpl",
+        "output": "SKILL.md",
+        "variant": "standard",
+    },
 )
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"

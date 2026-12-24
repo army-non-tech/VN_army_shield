@@ -32,7 +32,7 @@ def test_compile_adapters_outputs_six_targets_within_word_limits(
     stats = compile_adapters(repo_root, output_root=tmp_path, write_coverage=True)
     expected_names = {t["name"] for t in ADAPTER_TARGETS}
     assert set(stats.keys()) == expected_names
-    assert len(stats) == 6
+    assert len(stats) == 7
 
     for target in ADAPTER_TARGETS:
         out_file = tmp_path / target["output"]
